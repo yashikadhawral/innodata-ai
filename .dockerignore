@@ -1,0 +1,5 @@
+.work/
+.venv/
+outputs/harbor_jobs/
+**/__pycache__/
+.git/

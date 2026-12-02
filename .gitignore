@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.work/
+.pytest_cache/
+.env
+
+# local only
+SUBMISSION.md
+.ctf_secrets

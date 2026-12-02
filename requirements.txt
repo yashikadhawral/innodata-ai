@@ -1,0 +1,4 @@
+harbor==0.25.0
+anthropic==2.16.0
+openai==3.62.2
+pytest==9.0.2

@@ -1,0 +1,12 @@
+{
+  "slug": "duration-param-type",
+  "title": "Add a Duration parameter type that parses human-friendly time spans",
+  "category": "param-types",
+  "difficulty": "medium",
+  "summary": "Add click.Duration, a ParamType that converts values such as '90', '1h30m' or '1.5d' into datetime.timedelta, with optional min/max bounds.",
+  "keywords": ["click", "param-type", "timedelta", "parsing"],
+  "new_identifiers": ["Duration"],
+  "files": ["src/click/types.py", "src/click/__init__.py"],
+  "expert_time_estimate_min": 25,
+  "junior_time_estimate_min": 90
+}
