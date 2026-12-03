@@ -1,0 +1,25 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:52 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 54s
+Results written to /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/result-json-parser/oracle/2026-1
+2-03__19-33-31/result.json
+Inspect results by running `harbor view /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/result-json-parser/oracle`
+Share results by running `harbor upload /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/result-json-parser/oracle/2026-1
+2-03__19-33-31`
+

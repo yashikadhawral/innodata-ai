@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "6d1164691dcb27f8fa98e47abc0bc67f1b80f351d70b538899f6b1fa33469f34",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 1.0,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\"clarity\": 5, \"spec_test_alignment\": 5, \"realism\": 5, \"scope\": 5, \"test_strength\": 5, \"hidden_requirements\": [], \"summary\": \"An exceptionally clear, well-scoped, and realistic feature task that aligns perfectly with Click's design patterns and includes robust test coverage.\"}\n```",
+  "usage": {
+    "input_tokens": 3075,
+    "output_tokens": 81,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

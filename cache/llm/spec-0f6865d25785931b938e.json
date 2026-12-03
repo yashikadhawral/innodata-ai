@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "1bebf02043871fdd282906e6e11beb8b8a9fdb3afc178f5fa9dd14308e3f9971",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 5.5,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `envvar_separator` keyword argument to Parameter for splitting environment variable values\n\nWhen dealing with containerized applications or 12-factor apps, configuration is frequently passed via environment variables containing lists (e.g., `ALLOWED_HOSTS=localhost,127.0.0.1`). Currently, Click reads `envvar` as a single raw string, forcing developers to write custom type converters or eager callbacks to split comma-separated strings for parameters expecting sequences.\n\n## Requirements\n\n1. Accept `envvar_separator` as a keyword argument defaulting to `None` on `click.Parameter`, `click.Option`, `click.Argument`, `@click.option`, and `@click.argument`.\n2. Stored as `envvar_separator` attribute on the parameter instance and reported under the key `\"envvar_separator\"` in `Parameter.to_info_dict()`.\n3. When `envvar_separator` is set to a string (e.g., `,`) and a value is resolved from `envvar`, Click splits the raw environment string using `value.split(envvar_separator)` before type-casting or passing to subsequent sequence handling (such as `multiple=True` or `nargs > 1`).\n4. If `envvar_separator` is used with a parameter that is not a sequence (i.e., where both `multiple` is `False` and `nargs == 1`), it raises a `ValueError` during parameter initialization.\n5. If the environment variable is empty or unset, it behaves identically to standard unset envvars.\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--host\", multiple=True, envvar=\"ALLOWED_HOSTS\", envvar_separator=\",\")\ndef cli(host):\n    for h in host:\n        click.echo(h)\n```\n\n```\n$ export ALLOWED_HOSTS=\"localhost,127.0.0.1,example.com\"\n$ cli\nlocalhost\n127.0.0.1\nexample.com\n```\n\nDo not change the behaviour of any existing parameter type or configuration.\n</instruction>",
+  "usage": {
+    "input_tokens": 40160,
+    "output_tokens": 469,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

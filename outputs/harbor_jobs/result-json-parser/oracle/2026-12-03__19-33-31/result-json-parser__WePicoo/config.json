@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/result-json-parser"
+    },
+    "trial_name": "result-json-parser__WePicoo",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/result-json-parser/oracle/2026-12-03__19-33-31",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "082d5a17-4972-46e8-abb1-afe0455f4c1f"
+}

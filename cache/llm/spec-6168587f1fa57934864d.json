@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "90adfc93e9595e97d31780ff83df430269d765205a6d79860c0b69210f9adbf6",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 9.4,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add aliases to Command for alternative name lookup and help rendering\n\nUsers often want to provide short aliases for frequently used commands (like `co` for `checkout`). While this can be done currently by manually overriding `Group.get_command`, there is no standard way to make these aliases visible in the automatically generated help page, leading to poor discoverability. Add an `aliases` feature to `click.Command` that allows commands to be invoked by alternative names and automatically renders them in parent group help pages.\n\n## Requirements\n\n1. Add an `aliases` keyword argument to `click.Command.__init__` accepting a sequence of strings (defaulting to an empty list `[]`). It must be stored as a `list[str]` on the `Command` instance as `self.aliases`.\n2. The `aliases` attribute must be included in the dictionary returned by `Command.to_info_dict(ctx)`, under the key `\"aliases\"` containing a list of strings.\n3. In `click.Group.get_command`, if a subcommand is not found by its primary name, Click must search through the `aliases` of all registered commands in the group and return the matching command.\n4. In `click.Group.format_commands`, when rendering the left column for a command that has one or more aliases, the command name and its aliases must be formatted together as:\n   ```\n   NAME (ALIAS1, ALIAS2, ...)\n   ```\n   where `NAME` is the primary command name and the aliases appear in the order they were defined in the command's `aliases` list, separated by commas and spaces.\n5. Precedence rules for name lookup in `click.Group.get_command`:\n   * If an alias provided to a command conflicts with the primary name of another command registered in the same group, the primary name takes precedence.\n   * If two different commands define the same alias within the same group, the command registered first in the group takes precedence when looking up that alias.\n6. Hidden commands (`hidden=True`) and their aliases must not appear in help output.\n\n## Example\n\n```python\nimport click\n\n@click.group()\ndef cli():\n    pass\n\n@cli.command(aliases=[\"co\", \"check\"])\n@click.argument(\"branch\")\ndef checkout(branch):\n    click.echo(f\"Checking out {branch}\")\n```\n\n```\n$ cli --help\nUsage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  checkout (co, check)  \n```\n\n```\n$ cli co main\nChecking out main\n```\n\nDo not change the behaviour of any existing commands, groups, or options that do not use aliases.\n</instruction>",
+  "usage": {
+    "input_tokens": 40107,
+    "output_tokens": 595,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

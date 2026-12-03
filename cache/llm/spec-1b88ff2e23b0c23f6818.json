@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "a348851c452e1063b1fc5a554a0bcea915e37389363bcce01c9f482049952221",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 11.3,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add custom completion item formatting hook to ShellComplete\n\nAdvanced CLI authors integrating with custom shells or specialized wrapper scripts often need to adjust how completion help text, styling, or descriptions are formatted beyond standard bash/zsh/fish completion line syntax. Providing a clean extension hook on the completion engine allows programmatic customization without monkeypatching.\n\n## Requirements\n\n1. Add a `format_item` parameter or configuration hook to `ShellComplete` and its subclasses (`BashComplete`, `ZshComplete`, `FishComplete`, `PowerShellComplete`).\n2. Constructor parameter: `ShellComplete.__init__` (and all shell-specific subclasses) must accept an optional keyword-only argument `format_item: t.Callable[[CompletionItem[t.Any]], str] | None = None`. If provided, store it as an instance attribute `self.format_item_func`.\n3. If `self.format_item_func` is set, `ShellComplete.format_completion(item)` must delegate to it by calling `self.format_item_func(item)`.\n4. If `self.format_item_func` is not set (`None`), `ShellComplete.format_completion(item)` falls back to the default shell-specific formatting implementation.\n5. Return value validation: Whenever a custom `format_item_func` is invoked during `format_completion`, its return value must be checked. If the return value is not a `str` (e.g. `None`, `int`, etc.), raise a `TypeError`.\n6. Backwards compatibility: When no custom `format_item` callable is supplied, output formatting remains 100% identical to existing default behaviour for all shells.\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--color\", type=click.Choice([\"red\", \"green\", \"blue\"]))\ndef cli(color):\n    pass\n\n# Custom shell complete subclass or instantiation with custom formatter\ncompleter = click.ShellComplete(\n    cli=cli,\n    ctx_args={},\n    prog_name=\"cli\",\n    complete_var=\"CLI_COMPLETE\",\n    format_item=lambda item: f\"CUSTOM:{item.value}\"\n)\n```\n\nExisting behaviour must not change.\n</instruction>",
+  "usage": {
+    "input_tokens": 9878,
+    "output_tokens": 491,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

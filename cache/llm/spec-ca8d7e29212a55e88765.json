@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "9e0c8cb830cd2fb3bb397384e5e8b959cbce8ae6d785f5d0e5d3d31e92a8ad65",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 12.1,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `default_is_abort` keyword argument to `confirm()`\n\nSafety prompts (like \"Are you sure you want to delete production? [y/N]\") often want the default \"No\" action to be treated as an immediate abort rather than requiring the user to explicitly type \"n\". Add a `default_is_abort` keyword argument to `click.confirm()` so that pressing Enter when a default is configured automatically triggers the abort behaviour.\n\n## Requirements\n\n1. Update `click.confirm()` in `src/click/termui.py` to accept a new keyword argument `default_is_abort: bool = False`.\n2. If `default_is_abort=True`, `default` is not `None`, and the user provides empty input (pressing Enter without typing anything, thereby accepting the default value), `confirm()` treats this selection of the default value as an abort action: it raises `click.Abort()`.\n3. This behavior applies regardless of whether `abort=True` or `abort=False`. (When `abort=True`, negative answers or default aborts both raise `click.Abort()`; when `abort=False`, a negative answer normally returns `False`, but if `default_is_abort=True`, accepting the default via empty input raises `click.Abort()` instead of returning `False`).\n4. If `default=None`, `default_is_abort` has no effect because empty input continues to re-prompt until valid input is given.\n5. If explicit input is provided (e.g. typing `y`, `yes`, `n`, or `no`), `default_is_abort` does not trigger an abort; normal evaluation rules apply.\n\n## Example\n\n```python\nimport click\n\n@click.command()\ndef cli():\n    if click.confirm(\"Delete database?\", default=False, default_is_abort=True):\n        click.echo(\"Deleted!\")\n    else:\n        click.echo(\"Cancelled!\")\n\nif __name__ == \"__main__\":\n    cli()\n```\n\n```\n$ python cli.py\nDelete database? [y/N]: \nAborted!\n```\n\nDo not change the behaviour of any existing arguments or functions when `default_is_abort` is not enabled or when non-empty input is received.\n</instruction>",
+  "usage": {
+    "input_tokens": 12825,
+    "output_tokens": 498,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

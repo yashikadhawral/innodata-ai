@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "f682005071fd716276b93b4d73cdc6117f1404241d0eea3477d75c603efc0033",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 6.9,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\"clarity\": 5, \"spec_test_alignment\": 5, \"realism\": 5, \"scope\": 5, \"test_strength\": 5, \"hidden_requirements\": [], \"summary\": \"The task is exceptionally clear, realistic, perfectly scoped, and well-covered by robust tests that directly align with the specification.\"}\n```",
+  "usage": {
+    "input_tokens": 2432,
+    "output_tokens": 79,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

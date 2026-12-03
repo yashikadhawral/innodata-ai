@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "aa7d24e791d321dd352f6a57e1b4fa92e0c1bf190a780856b8dacf4eab028142",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 53.8,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\n  \"clarity\": 5,\n  \"spec_test_alignment\": 5,\n  \"realism\": 5,\n  \"scope\": 5,\n  \"test_strength\": 5,\n  \"hidden_requirements\": [],\n  \"summary\": \"An exceptionally well-designed task with precise specification, exact error message definitions, clean code diff, and thorough end-to-end test coverage.\"\n}\n```",
+  "usage": {
+    "input_tokens": 4761,
+    "output_tokens": 99,
+    "served_by": "gemini-3.6-flash",
+    "stop_reason": "stop"
+  }
+}

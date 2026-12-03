@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "5949e6f4c88646626a63f55e17456d1eed3ff3192d4af9de6cecfccdc0fa11f6",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 3.5,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add shell completion caching mechanism via custom completer wrappers\n\nWhen completers query external databases, REST APIs, or large local indexes to populate candidate lists, tab completion can feel sluggish. Users want a standardized way to cache completion results per session or query prefix without boilerplate.\n\n## Requirements\n\n1. Add a new function `shell_complete_cache` to `click` and export it from the top-level package (`click.shell_complete_cache`), as well as making it available in `click.shell_completion`.\n2. `shell_complete_cache` can be used as a decorator on custom completer functions (or passed as `cache=True` parameter keyword argument on parameters/commands).\n3. Caches responses keyed by the `incomplete` string and relevant context state for the duration of the completion process.\n4. If the cache hits, returns the cached list of `CompletionItem` objects directly without invoking the underlying completer function.\n5. Works transparently with custom `shell_complete` callbacks on parameters and standard built-in type completers.\n\n## Example\n\n```python\nimport click\n\ndef expensive_completer(ctx, param, incomplete):\n    # simulate expensive lookup\n    return [click.CompletionItem(\"apple\"), click.CompletionItem(\"apricot\")]\n\n@click.command()\n@click.option(\"--fruit\", shell_complete=click.shell_complete_cache(expensive_completer))\ndef cli(fruit):\n    click.echo(fruit)\n```\n\nDo not change the behaviour of any existing shell completion mechanism.\n</instruction>",
+  "usage": {
+    "input_tokens": 47035,
+    "output_tokens": 338,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

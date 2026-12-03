@@ -1,0 +1,338 @@
+{
+  "acceptance_rate": 0.62,
+  "accepted": 5,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_tag": "8.5.1",
+  "candidates": 8,
+  "diversity": {
+    "categories": {
+      "confirm-default-abort": "terminal-ui",
+      "mutually-exclusive-options": "constraints",
+      "parameter-min-max-values": "option-behaviour",
+      "regex-type": "param-types",
+      "result-json-parser": "testing-utilities"
+    },
+    "distinct_categories": 5,
+    "max_instruction_similarity": 0.14,
+    "pairs": [
+      {
+        "a": "parameter-min-max-values",
+        "b": "result-json-parser",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.12,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "parameter-min-max-values",
+        "b": "confirm-default-abort",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.12,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "parameter-min-max-values",
+        "b": "mutually-exclusive-options",
+        "file_jaccard": 0.5,
+        "instruction_similarity": 0.1,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "parameter-min-max-values",
+        "b": "regex-type",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.14,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "result-json-parser",
+        "b": "confirm-default-abort",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.1,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "result-json-parser",
+        "b": "mutually-exclusive-options",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.1,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "result-json-parser",
+        "b": "regex-type",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.14,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "confirm-default-abort",
+        "b": "mutually-exclusive-options",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.14,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "confirm-default-abort",
+        "b": "regex-type",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.12,
+        "same_category": false,
+        "shared_identifiers": []
+      },
+      {
+        "a": "mutually-exclusive-options",
+        "b": "regex-type",
+        "file_jaccard": 0.0,
+        "instruction_similarity": 0.12,
+        "same_category": false,
+        "shared_identifiers": []
+      }
+    ]
+  },
+  "effort": "high",
+  "generated_at": "2026-12-03T19:23:10+00:00",
+  "llm_usage": {
+    "by_purpose": {
+      "judge": {
+        "calls": 5,
+        "input_tokens": 17078,
+        "output_tokens": 653
+      },
+      "propose-constraints": {
+        "calls": 1,
+        "input_tokens": 10444,
+        "output_tokens": 1234
+      },
+      "propose-option-behaviour": {
+        "calls": 1,
+        "input_tokens": 9518,
+        "output_tokens": 2025
+      },
+      "propose-param-types": {
+        "calls": 1,
+        "input_tokens": 6615,
+        "output_tokens": 1182
+      },
+      "propose-terminal-ui": {
+        "calls": 1,
+        "input_tokens": 6650,
+        "output_tokens": 1361
+      },
+      "propose-testing-utilities": {
+        "calls": 1,
+        "input_tokens": 4960,
+        "output_tokens": 1498
+      },
+      "repair-1": {
+        "calls": 6,
+        "input_tokens": 151786,
+        "output_tokens": 11660
+      },
+      "repair-2": {
+        "calls": 5,
+        "input_tokens": 101597,
+        "output_tokens": 8643
+      },
+      "repair-3": {
+        "calls": 4,
+        "input_tokens": 86164,
+        "output_tokens": 3521
+      },
+      "repair-4": {
+        "calls": 1,
+        "input_tokens": 17845,
+        "output_tokens": 873
+      },
+      "solution": {
+        "calls": 8,
+        "input_tokens": 165142,
+        "output_tokens": 12790
+      },
+      "solution-retry": {
+        "calls": 2,
+        "input_tokens": 65102,
+        "output_tokens": 4045
+      },
+      "spec": {
+        "calls": 8,
+        "input_tokens": 170074,
+        "output_tokens": 5386
+      },
+      "tests": {
+        "calls": 8,
+        "input_tokens": 14825,
+        "output_tokens": 10838
+      }
+    },
+    "cached_calls": 50,
+    "calls": 52,
+    "input_tokens": 827800,
+    "output_tokens": 65709,
+    "seconds": 47.2,
+    "served_by": {
+      "gemini-3-flash-preview": 5,
+      "gemini-3.5-flash-lite": 36,
+      "gemini-3.6-flash": 10,
+      "gemini-3.8-flash": 1
+    }
+  },
+  "model": "gemini-3.6-flash",
+  "provider": "openai",
+  "replay": false,
+  "repo": "click",
+  "requested": 5,
+  "seed": 7,
+  "tasks": [
+    {
+      "fail_to_pass": 18,
+      "judge": {
+        "clarity": 5,
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "test_strength": 5
+      },
+      "lint_findings": 0,
+      "mutants": "24/24",
+      "mutation_score": 1.0,
+      "nop": 0.0,
+      "oracle": 1.0,
+      "pass_to_pass": 2434,
+      "reason": "",
+      "repair_rounds": 1,
+      "slug": "parameter-min-max-values",
+      "status": "accepted"
+    },
+    {
+      "fail_to_pass": null,
+      "judge": null,
+      "lint_findings": null,
+      "mutants": null,
+      "mutation_score": null,
+      "nop": null,
+      "oracle": null,
+      "pass_to_pass": null,
+      "reason": "still failing after 3 repair rounds: 3 feature test(s) do not pass with the reference solution: ['tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections', 'tests/test_feature_result_assert_exit_code.py:",
+      "repair_rounds": null,
+      "slug": "result-assert-exit-code",
+      "status": "rejected"
+    },
+    {
+      "fail_to_pass": 20,
+      "judge": {
+        "clarity": 5,
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 4,
+        "test_strength": 5
+      },
+      "lint_findings": 0,
+      "mutants": "10/10",
+      "mutation_score": 1.0,
+      "nop": 0.0,
+      "oracle": 1.0,
+      "pass_to_pass": 2434,
+      "reason": "",
+      "repair_rounds": 0,
+      "slug": "result-json-parser",
+      "status": "accepted"
+    },
+    {
+      "fail_to_pass": null,
+      "judge": null,
+      "lint_findings": null,
+      "mutants": null,
+      "mutation_score": null,
+      "nop": null,
+      "oracle": null,
+      "pass_to_pass": null,
+      "reason": "still failing after 3 repair rounds: 3 feature test(s) do not pass with the reference solution: ['tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default', 'tests/test_feature_prompt_attempts_limit.py::test_",
+      "repair_rounds": null,
+      "slug": "prompt-attempts-limit",
+      "status": "rejected"
+    },
+    {
+      "fail_to_pass": null,
+      "judge": null,
+      "lint_findings": null,
+      "mutants": null,
+      "mutation_score": null,
+      "nop": null,
+      "oracle": null,
+      "pass_to_pass": null,
+      "reason": "authoring failed: <edit path='src/click/termui.py'> contains no SEARCH/REPLACE block",
+      "repair_rounds": null,
+      "slug": "progressbar-elapsed-time",
+      "status": "rejected"
+    },
+    {
+      "fail_to_pass": 21,
+      "judge": {
+        "clarity": 5,
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "test_strength": 5
+      },
+      "lint_findings": 0,
+      "mutants": "2/2",
+      "mutation_score": 1.0,
+      "nop": 0.0,
+      "oracle": 1.0,
+      "pass_to_pass": 2434,
+      "reason": "",
+      "repair_rounds": 2,
+      "slug": "confirm-default-abort",
+      "status": "accepted"
+    },
+    {
+      "fail_to_pass": 7,
+      "judge": {
+        "clarity": 4,
+        "realism": 4,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "test_strength": 5
+      },
+      "lint_findings": 0,
+      "mutants": "20/24",
+      "mutation_score": 0.833,
+      "nop": 0.0,
+      "oracle": 1.0,
+      "pass_to_pass": 2434,
+      "reason": "",
+      "repair_rounds": 3,
+      "slug": "mutually-exclusive-options",
+      "status": "accepted"
+    },
+    {
+      "fail_to_pass": 10,
+      "judge": {
+        "clarity": 5,
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "test_strength": 5
+      },
+      "lint_findings": 0,
+      "mutants": "12/13",
+      "mutation_score": 0.923,
+      "nop": 0.0,
+      "oracle": 1.0,
+      "pass_to_pass": 2434,
+      "reason": "",
+      "repair_rounds": 4,
+      "slug": "regex-type",
+      "status": "accepted"
+    }
+  ],
+  "wall_seconds": 1456.8
+}

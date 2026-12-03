@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "9a946419805614b29522131355edd19871918581c9b326adac6cf77d28904ce1",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 11.9,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `exclude_given` keyword argument to `click.Choice` completion\n\nWhen an option or argument uses `multiple=True` with a `Choice` type (such as selecting multiple tags or permissions from a fixed list), tab completion continues to suggest choices that the user has already typed earlier on the command line. Users want already-selected choices to be omitted from completion suggestions to prevent duplicate entries.\n\n## Requirements\n\n1. Update `click.Choice.__init__` to accept an optional keyword argument `exclude_given: bool = False`. Store it as an instance attribute `exclude_given`.\n2. Update `Choice.to_info_dict()` to include `\"exclude_given\": self.exclude_given`.\n3. When `shell_complete` is called on a `Choice` instance where `exclude_given=True`:\n   * Click inspects the current parameter's value already collected or parsed in the given `Context` (`ctx.params.get(param.name)`).\n   * Any choice value that is already present in the parameter's existing values list must be excluded from the returned `CompletionItem` list.\n   * If `multiple=False` or if no values have been given yet for the parameter, `exclude_given=True` has no filtering effect.\n4. Case sensitivity rules of the `Choice` type apply when matching already-given values against available choices (i.e., if `case_sensitive=False`, matching is case-insensitive, and the corresponding choice is omitted regardless of casing).\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\n    \"--tag\",\n    type=click.Choice([\"admin\", \"user\", \"moderator\", \"guest\"], exclude_given=True),\n    multiple=True,\n)\ndef cli(tag):\n    click.echo(f\"Tags: {tag}\")\n\nif __name__ == \"__main__\":\n    cli()\n```\n\nWhen completing `--tag ` for the first time, suggestions include `admin`, `user`, `moderator`, and `guest`. After the user types `--tag admin --tag `, completion suggestions omit `admin` and only suggest `user`, `moderator`, and `guest`.\n\nExisting behaviour must not change.\n</instruction>",
+  "usage": {
+    "input_tokens": 15719,
+    "output_tokens": 488,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

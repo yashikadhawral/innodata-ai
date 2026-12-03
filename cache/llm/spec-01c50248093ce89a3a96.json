@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "45ece09c3be92c747ebc23f7cdd4584a4bf835905b9d54b86eab59b9ae873681",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 9.2,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add command aliasing support to Group\n\nUsers frequently want to provide shorthand versions or deprecated legacy names for subcommands (e.g., `list` as an alias for `ls`) without duplicating command logic or callback code. Add command aliasing support to `click.Group` so that groups can register alternative names (aliases) for subcommands, resolving them transparently during command lookup, help rendering, and shell completion.\n\n## Requirements\n\n1. **API & Constructor**:\n   * `Group.__init__` accepts an optional keyword argument `aliases: cabc.Mapping[str, cabc.Sequence[str] | str] | None = None`. This mapping associates primary command names (or registered command names) with sequences of alias strings (or a single alias string). Alternatively, commands added via `Group.add_command(cmd, name=None, aliases=...)` accept an optional `aliases: cabc.Sequence[str] | str | None = None` argument.\n   * `Group.aliases` attribute stores a mapping of alias strings to their target primary command names (or maps primary command names to their aliases; an internal representation is left to the implementation as long as public lookup works correctly).\n\n2. **Command Lookup**:\n   * When `Group.get_command(ctx, cmd_name)` or `Group.resolve_command(ctx, args)` is called with an alias name, it must successfully return the underlying target `Command` (and the resolved primary command name where applicable).\n   * If an alias is invoked or looked up, it behaves identically to invoking the primary command (including context creation, parameter parsing, and callback execution).\n\n3. **Help Output**:\n   * Subcommand listings in the help text render aliases alongside their primary command names. When a command has aliases, they are displayed in parentheses after the primary command name in the format: `primary, alias1, alias2`. For example, if `ls` has aliases `list` and `l`, the help row shows `ls, list, l`.\n   * Column alignment and spacing for descriptions correctly account for the wider command spec string containing aliases.\n\n4. **Shell Completion**:\n   * Shell completion suggests both primary command names and all their registered aliases when matching against the incomplete input string.\n\n## Example\n\n```python\nimport click\n\n@click.group()\ndef cli():\n    pass\n\n@cli.command(aliases=[\"list\", \"l\"])\ndef ls():\n    click.echo(\"Listing files...\")\n```\n\n```\n$ cli --help\nUsage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  ls, list, l  Listing files...\n\n$ cli list\nListing files...\n```\n\nExisting behaviour must not change.\n</instruction>",
+  "usage": {
+    "input_tokens": 39954,
+    "output_tokens": 599,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

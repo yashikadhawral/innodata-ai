@@ -1,0 +1,152 @@
+{
+  "harbor": {
+    "nop": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type -a nop -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/nop --no-delete -y",
+      "exit_code": 0,
+      "expected": 0.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/nop",
+      "passed": true,
+      "reward": 0.0
+    },
+    "oracle": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type -a oracle -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/oracle --no-delete -y",
+      "exit_code": 0,
+      "expected": 1.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/oracle",
+      "passed": true,
+      "reward": 1.0
+    },
+    "passed": true
+  },
+  "history": [
+    {
+      "fail_to_pass": 6,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "4 feature test(s) do not pass with the reference solution: ['tests/test_feature_regex_type.py::test_regex_basic_matching', 'tests/test_feature_regex_type.py::test_regex_custom_message', 'tests/test_feature_regex_type.py::test_regex_precompiled_pattern', 'tests/test_feature_regex_type.py::test_regex_to_info_dict']\npytest output:\n.FF....FF.                                                               [100%]\n=================================== FAILURES ===================================\n__________________________ test_regex_basic_matching ___________________________\ntests/test_feature_regex_type.py:26: in test_regex_basic_matching\n    assert \"'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\d{3}'.\" in result.output\nE   assert \"'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\d{3}'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--code': 'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\\\\\d{3}'.\\n\"\nE    +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--code': 'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\\\\\d{3}'.\\n\" = <Result SystemExit(2)>.output\n________________________ test_regex_precompiled_pattern ________________________\ntests/test_feature_regex_type.py:43: in test_regex_precompiled_pattern\n    assert \"'421' is not a valid value for pattern '^\\\\d{2}$'.\" in result.output\nE   assert \"'421' is not a valid value for pattern '^\\\\d{2}$'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--num': '421' is not a valid value for pattern '^\\\\\\\\d{2}$'.\\n\"\nE    +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--num': '421' is not a valid value for pattern '^\\\\\\\\d{2}$'.\\n\" = <Result SystemExit(2)>.output\n__________________________ test_regex_custom_message ___________________________\ntests/test_feature_regex_type.py:80: in test_regex_custom_message\n    assert \"Custom error for 'bad-token' with pattern tok_[0-9a-f]+\" in result.output\nE   assert \"Custom error for 'bad-token' with pattern tok_[0-9a-f]+\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--token': Custom error for bad-token with pattern tok_[0-9a-f]+\\n\"\nE    +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--token': Custom error for bad-token with pattern tok_[0-9a-f]+\\n\" = <Result SystemExit(2)>.output\n___________________________ test_regex_to_info_dict ____________________________\ntests/test_feature_regex_type.py:85: in test_regex_to_info_dict\n    info = regex_type.to_info_dict(click.Context(click.Command(\"test\")))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Regex.to_info_dict() takes 1 positional argument but 2 were given\n=========================== short test summary info ============================\nFAILED tests/test_feature_regex_type.py::test_regex_basic_matching - assert \"...\nFAILED tests/test_feature_regex_type.py::test_regex_precompiled_pattern - ass...\nFAILED tests/test_feature_regex_type.py::test_regex_custom_message - assert \"...\nFAILED tests/test_feature_regex_type.py::test_regex_to_info_dict - TypeError:...\n4 failed, 6 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 0,
+      "validate_sec": 22.14,
+      "warnings": []
+    },
+    {
+      "repair_error": "<edit path='src/click/types.py'> contains no SEARCH/REPLACE block",
+      "round": 1
+    },
+    {
+      "fail_to_pass": 6,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "4 feature test(s) do not pass with the reference solution: ['tests/test_feature_regex_type.py::test_regex_basic_matching', 'tests/test_feature_regex_type.py::test_regex_custom_message', 'tests/test_feature_regex_type.py::test_regex_precompiled_pattern', 'tests/test_feature_regex_type.py::test_regex_to_info_dict']\npytest output:\n.FF....FF.                                                               [100%]\n=================================== FAILURES ===================================\n__________________________ test_regex_basic_matching ___________________________\ntests/test_feature_regex_type.py:26: in test_regex_basic_matching\n    assert \"'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\d{3}'.\" in result.output\nE   assert \"'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\d{3}'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--code': 'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\\\\\d{3}'.\\n\"\nE    +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--code': 'abc-123' is not a valid value for pattern '[A-Z]{3}-\\\\\\\\d{3}'.\\n\" = <Result SystemExit(2)>.output\n________________________ test_regex_precompiled_pattern ________________________\ntests/test_feature_regex_type.py:43: in test_regex_precompiled_pattern\n    assert \"'421' is not a valid value for pattern '^\\\\d{2}$'.\" in result.output\nE   assert \"'421' is not a valid value for pattern '^\\\\d{2}$'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--num': '421' is not a valid value for pattern '^\\\\\\\\d{2}$'.\\n\"\nE    +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--num': '421' is not a valid value for pattern '^\\\\\\\\d{2}$'.\\n\" = <Result SystemExit(2)>.output\n__________________________ test_regex_custom_message ___________________________\ntests/test_feature_regex_type.py:80: in test_regex_custom_message\n    assert \"Custom error for 'bad-token' with pattern tok_[0-9a-f]+\" in result.output\nE   assert \"Custom error for 'bad-token' with pattern tok_[0-9a-f]+\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--token': Custom error for bad-token with pattern tok_[0-9a-f]+\\n\"\nE    +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--token': Custom error for bad-token with pattern tok_[0-9a-f]+\\n\" = <Result SystemExit(2)>.output\n___________________________ test_regex_to_info_dict ____________________________\ntests/test_feature_regex_type.py:85: in test_regex_to_info_dict\n    info = regex_type.to_info_dict(click.Context(click.Command(\"test\")))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Regex.to_info_dict() takes 1 positional argument but 2 were given\n=========================== short test summary info ============================\nFAILED tests/test_feature_regex_type.py::test_regex_basic_matching - assert \"...\nFAILED tests/test_feature_regex_type.py::test_regex_precompiled_pattern - ass...\nFAILED tests/test_feature_regex_type.py::test_regex_custom_message - assert \"...\nFAILED tests/test_feature_regex_type.py::test_regex_to_info_dict - TypeError:...\n4 failed, 6 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 1,
+      "validate_sec": 25.37,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 9,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "1 feature test(s) do not pass with the reference solution: ['tests/test_feature_regex_type.py::test_regex_to_info_dict']\npytest output:\n........F.                                                               [100%]\n=================================== FAILURES ===================================\n___________________________ test_regex_to_info_dict ____________________________\ntests/test_feature_regex_type.py:86: in test_regex_to_info_dict\n    assert info[\"type\"] == \"regex\"\n           ^^^^^^^^^^^^\nE   KeyError: 'type'\n=========================== short test summary info ============================\nFAILED tests/test_feature_regex_type.py::test_regex_to_info_dict - KeyError: ...\n1 failed, 9 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 2,
+      "validate_sec": 22.15,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 10,
+      "non_discriminating": [],
+      "ok": true,
+      "pass_to_pass": 2434,
+      "problems": [],
+      "quality": [
+        "Ambiguous specification: it offers alternatives instead of one required behaviour ('(or `regex`, or both if appropriate, but stored internally via `re.compile(pattern)'; '(or using `StringParamType` conversion rules)'). Rewrite the <instruction> so every requirement states exactly one behaviour (one API shape, one exception type, one message), matching what the tests check and the reference solution does."
+      ],
+      "regressions": [],
+      "round": 3,
+      "validate_sec": 25.33,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 10,
+      "judge": {
+        "clarity": 5,
+        "hidden_requirements": [],
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "summary": "An exceptionally clear, realistic, and well-tested benchmark task that follows Click's architectural patterns perfectly.",
+        "test_strength": 5
+      },
+      "non_discriminating": [],
+      "ok": true,
+      "pass_to_pass": 2434,
+      "problems": [],
+      "regressions": [],
+      "round": 4,
+      "validate_sec": 25.52,
+      "warnings": []
+    }
+  ],
+  "judge": {
+    "clarity": 5,
+    "hidden_requirements": [],
+    "realism": 5,
+    "scope": 5,
+    "spec_test_alignment": 5,
+    "summary": "An exceptionally clear, realistic, and well-tested benchmark task that follows Click's architectural patterns perfectly.",
+    "test_strength": 5
+  },
+  "lint": {
+    "exit_code": 0,
+    "findings": []
+  },
+  "mutation": {
+    "by_operator": {
+      "compare-flip": "3/3",
+      "const-bump": "1/1",
+      "if-negate": "4/5",
+      "return-none": "4/4"
+    },
+    "killed": 12,
+    "score": 0.923,
+    "survivors": [
+      {
+        "id": "m00",
+        "line": 910,
+        "operator": "if-negate",
+        "path": "src/click/types.py"
+      }
+    ],
+    "total": 13
+  },
+  "reason": "",
+  "slug": "regex-type",
+  "status": "accepted",
+  "task_dir": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type",
+  "timings": {
+    "authoring_sec": 0.07,
+    "harbor_sec": 124.66,
+    "mutation_sec": 12.78,
+    "repair_rounds": 4,
+    "total_sec": 313.41
+  },
+  "validation": {
+    "fail_to_pass": 10,
+    "non_discriminating": [],
+    "ok": true,
+    "pass_to_pass": 2434,
+    "problems": [],
+    "regressions": [],
+    "warnings": []
+  }
+}

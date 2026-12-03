@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "cd70152df4308ab1a4fc08d59fba340fc5774406a7abb1f0802123bdca6eba05",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 20.7,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\"clarity\": 4, \"spec_test_alignment\": 4, \"realism\": 5, \"scope\": 5, \"test_strength\": 5, \"hidden_requirements\": [\"The exact string format for error messages when options are mutually exclusive must be 'Error: --foo and --bar are mutually exclusive.' using the option flags.\"], \"summary\": \"A well-scoped and realistic feature task for Click with high-quality tests, though minor error-formatting details are best explicitly specified in the prompt.\"}\n```",
+  "usage": {
+    "input_tokens": 4220,
+    "output_tokens": 115,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

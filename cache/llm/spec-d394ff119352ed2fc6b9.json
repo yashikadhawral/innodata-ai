@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "cb971bc5d190d6316914305c7683ddb49244392534e985c058c6cd8f628e3ce5",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 18.6,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `shell_complete` parameter to `Command` and `Group` for dynamic subcommand completion\n\nCurrently, Click supports custom completion on parameters via `Parameter(shell_complete=...)`, but subcommands in a `Group` can only be static names derived from registered commands. Users building CLIs with dynamic subcommands (such as plugins loaded at runtime or project-specific task runners) need a way to provide completion candidates for command names directly on the command or group.\n\n## Requirements\n\n1. Add a `shell_complete` keyword argument to:\n   * `Command.__init__`\n   * `Group.__init__`\n   * `@command` decorator\n   * `@group` decorator\n   The argument accepts a callable callback or `None` (default: `None`).\n2. Store `shell_complete` as an attribute on `Command` (and inherited by `Group`).\n3. When shell completion reaches a `Command` or `Group` that has a `shell_complete` callback configured, Click invokes the callback during subcommand completion lookup if no registered subcommand matches the current token.\n4. The callback signature must be `(ctx, incomplete)` where `ctx` is a `Context` object and `incomplete` is a `str`. It must return a list of `CompletionItem` objects or a list of strings (which are automatically wrapped into `CompletionItem` objects, matching parameter completion behaviour).\n5. If `shell_complete` is not provided, or if the callback returns no matching candidates and a subcommand matches, Click falls back to standard subcommand completion via `_complete_visible_commands`.\n6. If the custom `shell_complete` callback raises an exception during resilient completion parsing, Click catches it silently or propagates depending on context settings, matching parameter completion and existing resilient completion behaviour.\n\n## Example\n\n```python\nimport click\n\ndef dynamic_subcommands(ctx, incomplete):\n    return [\"foo\", \"bar\"]\n\n@click.group(shell_complete=dynamic_subcommands)\ndef cli():\n    pass\n\n@cli.command()\ndef hello():\n    click.echo(\"Hello\")\n```\n\n```\n$ _CLI_COMPLETE=bash_source cli\n```\n\nDo not change the behaviour of any existing parameter completion or static command resolution.\n</instruction>",
+  "usage": {
+    "input_tokens": 40087,
+    "output_tokens": 487,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

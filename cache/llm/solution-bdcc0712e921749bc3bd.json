@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "ee5ec0ba85514db57dae775e75d669dfba324820b89fb8767c66788af638d3d5",
+  "provider": "openai",
+  "purpose": "solution",
+  "seconds": 4.8,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<edit path=\"src/click/testing.py\">\n<<<<<<< SEARCH\n    @property\n    def stderr(self) -> str:\n        \"\"\"The standard error as unicode string.\n\n        .. versionchanged:: 8.2\n            No longer raise an exception, always returns the `<stderr>` string.\n        \"\"\"\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n\n    def __repr__(self) -> str:\n=======\n    @property\n    def stderr(self) -> str:\n        \"\"\"The standard error as unicode string.\n\n        .. versionchanged:: 8.2\n            No longer raise an exception, always returns the `<stderr>` string.\n        \"\"\"\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n\n    def json(self, *, source: str = \"stdout\", **kwargs: t.Any) -> t.Any:\n        \"\"\"Parse JSON from the result's output.\n\n        :param source: The source attribute to parse from. Valid values are\n            ``\"stdout\"``, ``\"stderr\"``, and ``\"output\"``.\n        :param kwargs: Additional keyword arguments passed to\n            :func:`json.loads`.\n\n        .. versionadded:: 8.6\n        \"\"\"\n        import json\n\n        if source not in {\"stdout\", \"stderr\", \"output\"}:\n            raise ValueError(\n                f\"Invalid source {source!r}, must be one of 'stdout', 'stderr', or 'output'.\"\n            )\n\n        text = getattr(self, source)\n\n        if not text or not text.strip():\n            raise ValueError(f\"Cannot parse JSON from empty {source}.\")\n\n        try:\n            return json.loads(text, **kwargs)\n        except json.JSONDecodeError as e:\n            raise ValueError(f\"Could not decode JSON from {source}: {e}\") from e\n\n    def __repr__(self) -> str:\n>>>>>>> REPLACE\n</edit>\n\nAdded the `Result.json()` method to parse JSON output from stdout, stderr, or output with validation and error handling.",
+  "usage": {
+    "input_tokens": 9747,
+    "output_tokens": 494,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

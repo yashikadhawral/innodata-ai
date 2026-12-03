@@ -1,0 +1,124 @@
+F...FF.FFFFFFFFFFFFFFFFF                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_result_json_success ___________________________
+tests/test_feature_result_json_parser.py:12: in test_result_json_success
+    data = result.json()
+           ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+_________ test_result_json_source_variants[stdout-{"from": "stdout"}-] _________
+tests/test_feature_result_json_parser.py:54: in test_result_json_source_variants
+    assert result.json(source="stdout") == {"from": "stdout"}
+           ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+_________ test_result_json_source_variants[stderr--{"from": "stderr"}] _________
+tests/test_feature_result_json_parser.py:56: in test_result_json_source_variants
+    assert result.json(source="stderr") == {"from": "stderr"}
+           ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+____________________ test_result_json_source_output_single _____________________
+tests/test_feature_result_json_parser.py:68: in test_result_json_source_output_single
+    assert result.json(source="output") == {"from": "output"}
+           ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+_______________________ test_result_json_invalid_source ________________________
+tests/test_feature_result_json_parser.py:78: in test_result_json_invalid_source
+    result.json(source="stdin")
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+___________________ test_result_json_empty_content[-stdout] ____________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+___________________ test_result_json_empty_content[-stderr] ____________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+___________________ test_result_json_empty_content[-output] ____________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_empty_content[   -stdout] __________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_empty_content[   -stderr] __________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_empty_content[   -output] __________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_empty_content[\n-stdout] ___________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_empty_content[\n-stderr] ___________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_empty_content[\n-output] ___________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+_______________ test_result_json_empty_content[\t\r\n  -stdout] ________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+_______________ test_result_json_empty_content[\t\r\n  -stderr] ________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+_______________ test_result_json_empty_content[\t\r\n  -output] ________________
+tests/test_feature_result_json_parser.py:95: in test_result_json_empty_content
+    result.json(source=source)
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+______________________ test_result_json_kwargs_forwarding ______________________
+tests/test_feature_result_json_parser.py:105: in test_result_json_kwargs_forwarding
+    data = result.json(parse_float=float)
+           ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+________________________ test_result_json_decode_error _________________________
+tests/test_feature_result_json_parser.py:117: in test_result_json_decode_error
+    result.json(source="stdout")
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+__________________ test_result_json_keyword_only_enforcement ___________________
+tests/test_feature_result_json_parser.py:133: in test_result_json_keyword_only_enforcement
+    result.json("stderr")  # type: ignore[call-arg]
+    ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+=========================== short test summary info ============================
+FAILED tests/test_feature_result_json_parser.py::test_result_json_success - A...
+FAILED tests/test_feature_result_json_parser.py::test_result_json_source_variants[stdout-{"from": "stdout"}-]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_source_variants[stderr--{"from": "stderr"}]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_source_output_single
+FAILED tests/test_feature_result_json_parser.py::test_result_json_invalid_source
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[-stdout]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[-stderr]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[-output]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -stdout]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -stderr]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -output]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[\n-stdout]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[\n-stderr]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[\n-output]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[\t\r\n  -stdout]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[\t\r\n  -stderr]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_empty_content[\t\r\n  -output]
+FAILED tests/test_feature_result_json_parser.py::test_result_json_kwargs_forwarding
+FAILED tests/test_feature_result_json_parser.py::test_result_json_decode_error
+FAILED tests/test_feature_result_json_parser.py::test_result_json_keyword_only_enforcement
+20 failed, 4 passed in 0.11s

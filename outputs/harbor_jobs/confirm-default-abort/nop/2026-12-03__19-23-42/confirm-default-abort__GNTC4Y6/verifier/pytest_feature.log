@@ -1,0 +1,145 @@
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+_ test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort _
+tests/test_feature_confirm_default_abort.py:12: in test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+_ test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort _
+tests/test_feature_confirm_default_abort.py:21: in test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+______ test_confirm_default_is_abort_false_accepts_empty_returns_default _______
+tests/test_feature_confirm_default_abort.py:31: in test_confirm_default_is_abort_false_accepts_empty_returns_default
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty[True] _
+tests/test_feature_confirm_default_abort.py:44: in test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty[False] _
+tests/test_feature_confirm_default_abort.py:44: in test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_______ test_confirm_default_is_abort_true_explicit_yes_returns_true[y] ________
+tests/test_feature_confirm_default_abort.py:56: in test_confirm_default_is_abort_true_explicit_yes_returns_true
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+______ test_confirm_default_is_abort_true_explicit_yes_returns_true[yes] _______
+tests/test_feature_confirm_default_abort.py:56: in test_confirm_default_is_abort_true_explicit_yes_returns_true
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_______ test_confirm_default_is_abort_true_explicit_yes_returns_true[Y] ________
+tests/test_feature_confirm_default_abort.py:56: in test_confirm_default_is_abort_true_explicit_yes_returns_true
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+______ test_confirm_default_is_abort_true_explicit_yes_returns_true[YES] _______
+tests/test_feature_confirm_default_abort.py:56: in test_confirm_default_is_abort_true_explicit_yes_returns_true
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[n] _
+tests/test_feature_confirm_default_abort.py:68: in test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[no] _
+tests/test_feature_confirm_default_abort.py:68: in test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[N] _
+tests/test_feature_confirm_default_abort.py:68: in test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[NO] _
+tests/test_feature_confirm_default_abort.py:68: in test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exit_code
+_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n] _
+tests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no] _
+tests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N] _
+tests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO] _
+tests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+___ test_confirm_default_is_abort_true_empty_input_always_raises_abort[True] ___
+tests/test_feature_confirm_default_abort.py:89: in test_confirm_default_is_abort_true_empty_input_always_raises_abort
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+__ test_confirm_default_is_abort_true_empty_input_always_raises_abort[False] ___
+tests/test_feature_confirm_default_abort.py:89: in test_confirm_default_is_abort_true_empty_input_always_raises_abort
+    assert isinstance(result.exception, click.Abort)
+E   assert False
+E    +  where False = isinstance(TypeError("confirm() got an unexpected keyword argument 'default_is_abort'"), <class 'click.exceptions.Abort'>)
+E    +    where TypeError("confirm() got an unexpected keyword argument 'default_is_abort'") = <Result TypeError("confirm() got an unexpected keyword argument 'default_is_abort'")>.exception
+E    +    and   <class 'click.exceptions.Abort'> = click.Abort
+______________ test_confirm_direct_function_call_default_is_abort ______________
+tests/test_feature_confirm_default_abort.py:95: in test_confirm_direct_function_call_default_is_abort
+    click.confirm("Prompt?", default=False, default_is_abort=True)
+E   TypeError: confirm() got an unexpected keyword argument 'default_is_abort'
+_______ test_confirm_direct_function_call_default_is_abort_none_default ________
+tests/test_feature_confirm_default_abort.py:101: in test_confirm_direct_function_call_default_is_abort_none_default
+    assert click.confirm("Prompt?", default=None, default_is_abort=True) is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: confirm() got an unexpected keyword argument 'default_is_abort'
+=========================== short test summary info ============================
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_false_accepts_empty_returns_default
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty[True]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty[False]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[y]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[yes]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[Y]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[YES]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[n]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[no]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[N]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[NO]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[True]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[False]
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort
+FAILED tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort_none_default
+21 failed in 0.09s

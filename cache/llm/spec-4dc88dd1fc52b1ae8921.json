@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "3ede20e4b7fdc4db1cc3f8c9c561423a3887dc92731c9a2bcbd07ca7bf40c413",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 65.0,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `min_values` and `max_values` keyword arguments to validate sequence parameter counts\n\nWhen collecting multiple values (such as options with `multiple=True` or positional arguments with `nargs=-1`), developers often need to enforce length bounds such as \"at least 1 argument\" or \"at most 5 tags\". Currently, Click only enforces fixed `nargs` arity or presence checking via `required=True`, forcing developers to write repetitive validation boilerplate inside parameter callbacks.\n\nAdd `min_values` and `max_values` keyword arguments to parameters to automatically validate the length of sequence values.\n\n## Requirements\n\n1. **API**: `click.Parameter`, `click.Option`, `click.Argument`, `@click.option`, and `@click.argument` accept optional `min_values: int | None = None` and `max_values: int | None = None` keyword arguments.\n2. **Attributes**: Parameter instances store the configured limits (or `None`) as attributes `min_values` and `max_values`.\n3. **Constructor Validation**:\n   - If `min_values is not None` and `min_values < 0`, parameter initialization raises `ValueError(\"min_values must be non-negative.\")`.\n   - If `max_values is not None` and `max_values < 0`, parameter initialization raises `ValueError(\"max_values must be non-negative.\")`.\n   - If both `min_values` and `max_values` are set and `min_values > max_values`, parameter initialization raises `ValueError(\"min_values cannot be greater than max_values.\")`.\n4. **Runtime Validation**:\n   - Length validation is performed during `process_value` whenever the converted value is a sequence (`tuple` or `list`). If `value is None`, length validation is skipped.\n   - If `len(value) < min_values`, a `click.BadParameter` exception is raised with the exact message:\n     ```\n     Requires at least {min_values} values, but received {len(value)}.\n     ```\n   - If `len(value) > max_values`, a `click.BadParameter` exception is raised with the exact message:\n     ```\n     Requires at most {max_values} values, but received {len(value)}.\n     ```\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--tag\", \"-t\", multiple=True, min_values=2, max_values=4)\ndef cli(tag):\n    click.echo(f\"Tags: {', '.join(tag)}\")\n\nif __name__ == \"__main__\":\n    cli()\n```\n\n```\n$ python cli.py -t python\nError: Invalid value for '--tag' / '-t': Requires at least 2 values, but received 1.\n\n$ python cli.py -t a -t b -t c -t d -t e\nError: Invalid value for '--tag' / '-t': Requires at most 4 values, but received 5.\n\n$ python cli.py -t release -t v1.0\nTags: release, v1.0\n```\n\nDo not change the behavior of parameters when `min_values` and `max_values` are not specified.\n</instruction>",
+  "usage": {
+    "input_tokens": 46269,
+    "output_tokens": 719,
+    "served_by": "gemini-3.6-flash",
+    "stop_reason": "stop"
+  }
+}

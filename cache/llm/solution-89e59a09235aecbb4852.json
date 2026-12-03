@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "4c65a215d34a967af196cf7433d158334802f07a6c2f53a5314cdc988548d055",
+  "provider": "openai",
+  "purpose": "solution",
+  "seconds": 9.5,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<edit path=\"src/click/shell_completion.py\">\n<<<<<<< SEARCH\nfrom .utils import echo\n=======\nfrom .utils import echo\n\n\ndef shell_complete_cache(\n    completer: t.Callable[\n        [Context, Parameter, str], list[CompletionItem[t.Any]] | list[str]\n    ]\n) -> t.Callable[[Context, Parameter, str], list[CompletionItem[t.Any]]]:\n    \"\"\"Decorator for custom completer functions to cache completion responses\n    keyed by the `incomplete` string and relevant context state for the\n    duration of the completion process.\n\n    .. versionadded:: 8.5.2\n    \"\"\"\n    cache: dict[tuple[t.Any, ...], list[CompletionItem[t.Any]]] = {}\n\n    def cached_completer(\n        ctx: Context, param: Parameter, incomplete: str\n    ) -> list[CompletionItem[t.Any]]:\n        # Key by incomplete string and current parameter/command context state\n        # (using tuple of argument path / parsed params if available).\n        cache_key = (incomplete, tuple(sorted(ctx.params.items())))\n\n        if cache_key in cache:\n            return cache[cache_key]\n\n        results = completer(ctx, param, incomplete)\n\n        if results and isinstance(results[0], str):\n            from .shell_completion import CompletionItem\n\n            item_results = [CompletionItem(c) for c in results]\n        else:\n            item_results = t.cast(\"list[CompletionItem[t.Any]]\", results)\n\n        cache[cache_key] = item_results\n        return item_results\n\n    return cached_completer\n>>>>>>> REPLACE\n</edit>\n\n<edit path=\"src/click/__init__.py\">\n<<<<<<< SEARCH\nfrom .shell_completion import CompletionItem as CompletionItem\n=======\nfrom .shell_completion import CompletionItem as CompletionItem\nfrom .shell_completion import shell_complete_cache as shell_complete_cache\n>>>>>>> REPLACE\n</edit>\n\nAdded `shell_complete_cache` to `shell_completion.py` and exported it in `__init__.py`.",
+  "usage": {
+    "input_tokens": 46183,
+    "output_tokens": 482,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

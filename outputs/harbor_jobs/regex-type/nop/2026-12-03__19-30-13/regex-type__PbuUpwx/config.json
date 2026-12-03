@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type"
+    },
+    "trial_name": "regex-type__PbuUpwx",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/nop/2026-12-03__19-30-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3133be41-332d-4dc6-b48c-5bf3f4633faa"
+}

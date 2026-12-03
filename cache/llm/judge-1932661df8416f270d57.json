@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "5941f406a25f3d13cb5a31efbcefd0345b0f72d6cb70ca1ad8c0880c33c9b6a8",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 8.4,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\"clarity\": 5, \"spec_test_alignment\": 5, \"realism\": 5, \"scope\": 5, \"test_strength\": 5, \"hidden_requirements\": [], \"summary\": \"The task is exceptionally well-specified, idiomatic to Click, and rigorously tested without any hidden requirements.\"}\n```",
+  "usage": {
+    "input_tokens": 3594,
+    "output_tokens": 75,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

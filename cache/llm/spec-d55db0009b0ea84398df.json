@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "8cfca0b263eebe1ce8cd61af52d4bbb2ca8c032195ec4fc5035b49c14932801a",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 4.7,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add flexible matching modes to `click.Choice` shell completion\n\nBy default, `click.Choice` shell completion only matches choices that start with the incomplete prefix case-sensitively. Users often want completion to suggest items containing the typed query anywhere as a substring, or to perform case-insensitive filtering to improve usability. Extend `click.Choice` to support configurable completion matching modes.\n\n## Requirements\n\n1. Add a `completion_match` keyword argument to `click.Choice.__init__`, accepting the following string values:\n   * `'prefix'` (default): matches choices that start with the incomplete prefix.\n   * `'substring'`: matches choices that contain the incomplete value anywhere as a substring.\n   * `'insensitive_prefix'` (or `'insensitive-prefix'`): case-insensitive matching for choices starting with the prefix.\n   * `'insensitive_substring'` (or `'insensitive-substring'`): case-insensitive matching for choices containing the substring anywhere.\n   *(Note: Both underscore and hyphen variants should be accepted for insensitive modes, e.g., `'insensitive_prefix'` and `'insensitive-prefix'`.)*\n2. Store `completion_match` as an attribute on the `Choice` instance and include `\"completion_match\"` in the dictionary returned by `Choice.to_info_dict()`.\n3. When `Choice.shell_complete` runs:\n   * If `completion_match` is `'prefix'`, filtering behaves as before (case-sensitive prefix matching).\n   * If `completion_match` is `'substring'`, matching checks if `incomplete` is a substring of the choice (case-sensitively).\n   * If `completion_match` is `'insensitive_prefix'` or `'insensitive-prefix'`, matching ignores letter casing while checking if the choice starts with the prefix.\n   * If `completion_match` is `'insensitive_substring'` or `'insensitive-substring'`, matching ignores letter casing while checking if the choice contains the substring anywhere.\n4. The returned `CompletionItem` values must preserve the original casing of the choices, regardless of whether case-insensitive matching was used.\n5. This setting affects shell completion filtering only and must not alter strict input validation during regular argument or option parsing.\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\n    \"--color\",\n    type=click.Choice([\"DarkBlue\", \"LightBlue\", \"Crimson\"], completion_match=\"insensitive_substring\")\n)\ndef cli(color):\n    click.echo(color)\n\nif __name__ == \"__main__\":\n    cli()\n```\n\n```\n$ _CLI_COMPLETE=bash_complete cli --color blu\nDarkBlue\nLightBlue\n```\n\nExisting behaviour must not change.\n</instruction>",
+  "usage": {
+    "input_tokens": 15692,
+    "output_tokens": 587,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

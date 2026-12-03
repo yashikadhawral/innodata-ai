@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "aa5f932285c99225c2ceb3893fa95ac61d9db363581368af27211e15a284dec6",
+  "provider": "openai",
+  "purpose": "tests",
+  "seconds": 19.8,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<test_file>\nimport pytest\nimport click\nfrom click.testing import CliRunner\n\n\ndef test_group_constructor_and_add_command_aliases(runner):\n    group_cls = getattr(click, \"Group\")\n\n    @click.group(aliases={\"run\": [\"execute\", \"exec\"]})\n    def cli():\n        pass\n\n    @cli.command(aliases=\"list\")\n    def ls():\n        click.echo(\"ls\")\n\n    @cli.command(aliases=[\"show\", \"display\"])\n    def info():\n        click.echo(\"info\")\n\n    assert cli.get_command(None, \"ls\") is ls\n    assert cli.get_command(None, \"list\") is ls\n    assert cli.get_command(None, \"run\") is None\n\n    # Check manual add_command with aliases\n    def manual_cmd():\n        pass\n\n    cli.add_command(manual_cmd, name=\"manual\", aliases=[\"man\", \"m\"])\n    assert cli.get_command(None, \"manual\") is manual_cmd\n    assert cli.get_command(None, \"man\") is manual_cmd\n    assert cli.get_command(None, \"m\") is manual_cmd\n\n\ndef test_resolve_command_with_alias(runner):\n    @click.group(aliases={\"sh\": [\"shell\"]})\n    def cli():\n        pass\n\n    @cli.command(aliases=[\"st\"])\n    def status():\n        click.echo(\"status ok\")\n\n    ctx = click.Context(cli)\n    name, cmd, args = cli.resolve_command(ctx, [\"st\"])\n    assert name == \"status\"\n    assert cmd.name == \"status\"\n    assert args == []\n\n    result = runner.invoke(cli, [\"st\"])\n    assert not result.exception\n    assert result.output == \"status ok\\n\"\n\n\ndef test_help_output_renders_aliases(runner):\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command(aliases=[\"list\", \"l\"], help=\"Listing files...\")\n    def ls():\n        pass\n\n    @cli.command(aliases=\"sh\", help=\"Run shell...\")\n    def shell():\n        pass\n\n    result = runner.invoke(cli, [\"--help\"])\n    assert not result.exception\n    assert \"ls, list, l\" in result.output\n    assert \"Listing files...\" in result.output\n    assert \"shell, sh\" in result.output or \"sh, shell\" in result.output\n    assert \"Run shell...\" in result.output\n\n\ndef test_shell_completion_suggests_aliases(runner):\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command(aliases=[\"list\", \"l\"])\n    def ls():\n        pass\n\n    # Test shell completion environment variables for click\n    env = {\n        \"CLI_COMPLETE\": \"complete_zsh\",\n        \"_CLI_COMPLETE\": \"complete\",\n        \"_CLI_SUPPORTS_OPTIONS\": \"t\",\n    }\n    result = runner.invoke(cli, [\"l\"], env=env)\n    assert not result.exception\n    # Completion output should include both primary and aliases matching 'l'\n    assert \"ls\" in result.output\n    assert \"list\" in result.output\n    assert \"l\" in result.output\n</test_file>",
+  "usage": {
+    "input_tokens": 1779,
+    "output_tokens": 760,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

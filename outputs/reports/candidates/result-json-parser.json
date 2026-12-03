@@ -1,0 +1,108 @@
+{
+  "harbor": {
+    "nop": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/result-json-parser -a nop -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/result-json-parser/nop --no-delete -y",
+      "exit_code": 0,
+      "expected": 0.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/result-json-parser/nop",
+      "passed": true,
+      "reward": 0.0
+    },
+    "oracle": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/result-json-parser -a oracle -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/result-json-parser/oracle --no-delete -y",
+      "exit_code": 0,
+      "expected": 1.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/result-json-parser/oracle",
+      "passed": true,
+      "reward": 1.0
+    },
+    "passed": true
+  },
+  "history": [
+    {
+      "fail_to_pass": 20,
+      "judge": {
+        "clarity": 5,
+        "hidden_requirements": [
+          "The test expects the invalid source ValueError message to use repr format for the source name: `Invalid source 'stdin', must be one of 'stdout', 'stderr', or 'output'.`, whereas the spec stated `Invalid source '{source}', must be one of 'stdout', 'stderr', or 'output'.` (Though standard f-string usage with `{source}` vs `{source!r}` matches the test, strictly speaking the spec omitted quotes around the variable in the description text)."
+        ],
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 4,
+        "summary": "This is an exceptionally well-designed, realistic, and clean task that fits Click's testing philosophy perfectly and has comprehensive test coverage.",
+        "test_strength": 5
+      },
+      "non_discriminating": [
+        "tests/test_feature_result_json_parser.py::test_result_json_source_variants[output-{\"from\": \"stdout\"}-{\"from\": \"stderr\"}]",
+        "tests/test_feature_result_json_parser.py::test_result_json_sources[output]",
+        "tests/test_feature_result_json_parser.py::test_result_json_sources[stderr]",
+        "tests/test_feature_result_json_parser.py::test_result_json_sources[stdout]"
+      ],
+      "ok": true,
+      "pass_to_pass": 2434,
+      "problems": [],
+      "regressions": [],
+      "round": 0,
+      "validate_sec": 26.83,
+      "warnings": [
+        "4 feature test(s) already pass without the feature and are excluded from FAIL_TO_PASS: ['tests/test_feature_result_json_parser.py::test_result_json_source_variants[output-{\"from\": \"stdout\"}-{\"from\": \"stderr\"}]', 'tests/test_feature_result_json_parser.py::test_result_json_sources[output]', 'tests/test_feature_result_json_parser.py::test_result_json_sources[stderr]', 'tests/test_feature_result_json_parser.py::test_result_json_sources[stdout]']"
+      ]
+    }
+  ],
+  "judge": {
+    "clarity": 5,
+    "hidden_requirements": [
+      "The test expects the invalid source ValueError message to use repr format for the source name: `Invalid source 'stdin', must be one of 'stdout', 'stderr', or 'output'.`, whereas the spec stated `Invalid source '{source}', must be one of 'stdout', 'stderr', or 'output'.` (Though standard f-string usage with `{source}` vs `{source!r}` matches the test, strictly speaking the spec omitted quotes around the variable in the description text)."
+    ],
+    "realism": 5,
+    "scope": 5,
+    "spec_test_alignment": 4,
+    "summary": "This is an exceptionally well-designed, realistic, and clean task that fits Click's testing philosophy perfectly and has comprehensive test coverage.",
+    "test_strength": 5
+  },
+  "lint": {
+    "exit_code": 0,
+    "findings": []
+  },
+  "mutation": {
+    "by_operator": {
+      "boolop-swap": "1/1",
+      "compare-flip": "1/1",
+      "if-negate": "2/2",
+      "not-drop": "2/2",
+      "raise-drop": "3/3",
+      "return-none": "1/1"
+    },
+    "killed": 10,
+    "score": 1.0,
+    "survivors": [],
+    "total": 10
+  },
+  "reason": "",
+  "slug": "result-json-parser",
+  "status": "accepted",
+  "task_dir": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/result-json-parser",
+  "timings": {
+    "authoring_sec": 0.1,
+    "harbor_sec": 132.19,
+    "mutation_sec": 11.69,
+    "repair_rounds": 0,
+    "total_sec": 179.4
+  },
+  "validation": {
+    "fail_to_pass": 20,
+    "non_discriminating": [
+      "tests/test_feature_result_json_parser.py::test_result_json_source_variants[output-{\"from\": \"stdout\"}-{\"from\": \"stderr\"}]",
+      "tests/test_feature_result_json_parser.py::test_result_json_sources[output]",
+      "tests/test_feature_result_json_parser.py::test_result_json_sources[stderr]",
+      "tests/test_feature_result_json_parser.py::test_result_json_sources[stdout]"
+    ],
+    "ok": true,
+    "pass_to_pass": 2434,
+    "problems": [],
+    "regressions": [],
+    "warnings": [
+      "4 feature test(s) already pass without the feature and are excluded from FAIL_TO_PASS: ['tests/test_feature_result_json_parser.py::test_result_json_source_variants[output-{\"from\": \"stdout\"}-{\"from\": \"stderr\"}]', 'tests/test_feature_result_json_parser.py::test_result_json_sources[output]', 'tests/test_feature_result_json_parser.py::test_result_json_sources[stderr]', 'tests/test_feature_result_json_parser.py::test_result_json_sources[stdout]']"
+    ]
+  }
+}

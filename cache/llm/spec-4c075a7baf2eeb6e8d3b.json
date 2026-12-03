@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "ae86faf617f0ac54a5ce4c74d7aab8f79c0057f6385eb8d0cc2289be4f9483b4",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 6.6,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add default subcommand execution to `Group`\n\nCLI tools often have a primary action that should run by default when the user invokes the parent group directly (e.g., `mytool` behaving identically to `mytool run`), avoiding redundant top-level wrappers. Add support for specifying a default subcommand on `click.Group`.\n\n## Requirements\n\n1. Update the `Group.__init__` signature and constructor to accept an optional keyword argument `default_command: str | None = None`. Store it as the attribute `Group.default_command`.\n2. When a group is invoked with no arguments or subcommands (meaning `ctx._protected_args` is empty after parsing), check whether `default_command` is set:\n   * If `default_command` is set and non-empty:\n     * Resolve and execute the subcommand named by `default_command` instead of raising a missing command error or showing help.\n     * This takes precedence over `no_args_is_help=True` (i.e. if `default_command` is provided, invoking the group with no arguments executes the default subcommand rather than showing help).\n     * If the specified `default_command` does not exist among the group's registered subcommands, raise a `NoSuchCommand` error for that command name.\n   * If `default_command` is `None` or not set, retain the existing behaviour (e.g. respecting `no_args_is_help` or raising `MissingCommand`).\n3. Extra arguments or options passed to the group before or alongside the invocation (such as parent group options) must be correctly parsed and forwarded to the default subcommand execution context, matching how subcommands normally receive arguments.\n4. Chained groups (`chain=True`) and group serialization (`to_info_dict`) must continue to work correctly alongside `default_command`.\n\n## Example\n\n```python\nimport click\n\n@click.group()\n@click.option(\"--verbose\", is_flag=True)\n@click.pass_context\ndef cli(ctx, verbose):\n    click.echo(f\"Group verbose={verbose}\")\n\n@cli.command()\ndef run():\n    click.echo(\"Running default subcommand!\")\n\n@cli.command()\ndef build():\n    click.echo(\"Building...\")\n```\n\n```\n$ mytool\nRunning default subcommand!\n$ mytool --verbose\nGroup verbose=True\nRunning default subcommand!\n$ mytool build\nBuilding...\n```\n\nDo not change the behaviour of any existing group invocations when `default_command` is not set.\n</instruction>",
+  "usage": {
+    "input_tokens": 39962,
+    "output_tokens": 557,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

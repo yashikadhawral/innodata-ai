@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__14-53-22",
+    "jobs_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/mnt/c/All clg projects/click-task-factory/outputs/seed_tasks/duration-param-type"
+        }
+    ]
+}

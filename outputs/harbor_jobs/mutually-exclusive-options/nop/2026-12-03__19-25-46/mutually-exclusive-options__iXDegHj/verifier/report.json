@@ -1,0 +1,21 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 7,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_default_map",
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_environment_variable",
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_group_string",
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_help_unaffected",
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_ignores_defaults",
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_list_reference",
+      "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_three_options"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": [],
+    "n_failed": 0
+  }
+}

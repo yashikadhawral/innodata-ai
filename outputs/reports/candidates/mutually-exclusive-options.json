@@ -1,0 +1,164 @@
+{
+  "harbor": {
+    "nop": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/mutually-exclusive-options -a nop -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/nop --no-delete -y",
+      "exit_code": 0,
+      "expected": 0.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/nop",
+      "passed": true,
+      "reward": 0.0
+    },
+    "oracle": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/mutually-exclusive-options -a oracle -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/oracle --no-delete -y",
+      "exit_code": 0,
+      "expected": 1.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/oracle",
+      "passed": true,
+      "reward": 1.0
+    },
+    "passed": true
+  },
+  "history": [
+    {
+      "fail_to_pass": 6,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "1 feature test(s) do not pass with the reference solution: ['tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_default_map']\npytest output:\n.....F.                                                                  [100%]\n=================================== FAILURES ===================================\n_____________________ test_mutually_exclusive_default_map ______________________\ntests/test_feature_mutually_exclusive_options.py:117: in test_mutually_exclusive_default_map\n    with cli.make_context(\"cli\", [], default_map={\"api_key\": \"s\", \"oauth_token\": \"t\"}) as ctx:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:1364: in make_context\n    self.parse_args(ctx, args)\nsrc/click/core.py:1443: in parse_args\n    self._validate_mutually_exclusive(ctx, params_to_process)\nsrc/click/core.py:1402: in _validate_mutually_exclusive\n    raise UsageError(\nE   click.exceptions.UsageError: --api-key and --oauth-token are mutually exclusive.\n=========================== short test summary info ============================\nFAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_default_map\n1 failed, 6 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 0,
+      "validate_sec": 28.49,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 7,
+      "non_discriminating": [],
+      "ok": true,
+      "pass_to_pass": 2434,
+      "problems": [],
+      "quality": [
+        "Ambiguous specification: it offers alternatives instead of one required behaviour ('Alternatively'; 'or in addition'; '(or a subclass/instance)'; '(or referencing the exact option flags/names provided by the user)'). Rewrite the <instruction> so every requirement states exactly one behaviour (one API shape, one exception type, one message), matching what the tests check and the reference solution does.",
+        "Backward compatibility: src/click/core.py::Parameter.__init__ changes the order of existing positional parameters (self, param_decls, type, required, default, callback, nargs, multiple, metavar, expose_value, is_eager, envvar, shell_complete, deprecated, help -> self, param_decls, type, required, mutually_exclusive, default, callback, nargs, multiple, metavar, expose_value, is_eager, envvar, shell_complete, deprecated, help). Add new parameters after the existing ones or make them keyword-only, so existing positional callers keep working."
+      ],
+      "regressions": [],
+      "round": 1,
+      "validate_sec": 26.74,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 0,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 0,
+      "problems": [
+        "No feature tests were collected."
+      ],
+      "regressions": [],
+      "round": 2,
+      "validate_sec": 17.44,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 7,
+      "judge": {
+        "clarity": 4,
+        "hidden_requirements": [
+          "The mapping logic to resolve a string (e.g., '--foo') in the `mutually_exclusive` list to a parameter object must be inferred (e.g., checking against `p.opts` and `p.name`).",
+          "The symmetry of mutual exclusivity in list-based declarations (if A excludes B, then B excludes A) is implied by the term 'pairs' but not explicitly stated as a one-sided requirement.",
+          "The specific exception message vs. CLI output: The `UsageError` message itself should not include the 'Error: ' prefix, as Click's error handler adds it automatically."
+        ],
+        "realism": 4,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "summary": "A well-structured task that adds a frequently requested feature to Click with precise requirements on validation logic and error messaging.",
+        "test_strength": 5
+      },
+      "non_discriminating": [],
+      "ok": true,
+      "pass_to_pass": 2434,
+      "problems": [],
+      "regressions": [],
+      "round": 3,
+      "validate_sec": 29.0,
+      "warnings": []
+    }
+  ],
+  "judge": {
+    "clarity": 4,
+    "hidden_requirements": [
+      "The mapping logic to resolve a string (e.g., '--foo') in the `mutually_exclusive` list to a parameter object must be inferred (e.g., checking against `p.opts` and `p.name`).",
+      "The symmetry of mutual exclusivity in list-based declarations (if A excludes B, then B excludes A) is implied by the term 'pairs' but not explicitly stated as a one-sided requirement.",
+      "The specific exception message vs. CLI output: The `UsageError` message itself should not include the 'Error: ' prefix, as Click's error handler adds it automatically."
+    ],
+    "realism": 4,
+    "scope": 5,
+    "spec_test_alignment": 5,
+    "summary": "A well-structured task that adds a frequently requested feature to Click with precise requirements on validation logic and error messaging.",
+    "test_strength": 5
+  },
+  "lint": {
+    "exit_code": 0,
+    "findings": []
+  },
+  "mutation": {
+    "by_operator": {
+      "boolop-swap": "3/6",
+      "compare-flip": "6/6",
+      "const-bump": "3/3",
+      "if-negate": "6/6",
+      "not-drop": "1/2",
+      "raise-drop": "1/1"
+    },
+    "killed": 20,
+    "score": 0.833,
+    "survivors": [
+      {
+        "id": "m01",
+        "line": 1375,
+        "operator": "boolop-swap",
+        "path": "src/click/core.py"
+      },
+      {
+        "id": "m03",
+        "line": 1383,
+        "operator": "not-drop",
+        "path": "src/click/core.py"
+      },
+      {
+        "id": "m04",
+        "line": 1383,
+        "operator": "boolop-swap",
+        "path": "src/click/core.py"
+      },
+      {
+        "id": "m05",
+        "line": 1383,
+        "operator": "boolop-swap",
+        "path": "src/click/core.py"
+      }
+    ],
+    "total": 24
+  },
+  "reason": "",
+  "slug": "mutually-exclusive-options",
+  "status": "accepted",
+  "task_dir": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/mutually-exclusive-options",
+  "timings": {
+    "authoring_sec": 0.23,
+    "harbor_sec": 130.94,
+    "mutation_sec": 29.25,
+    "repair_rounds": 3,
+    "total_sec": 271.66
+  },
+  "validation": {
+    "fail_to_pass": 7,
+    "non_discriminating": [],
+    "ok": true,
+    "pass_to_pass": 2434,
+    "problems": [],
+    "regressions": [],
+    "warnings": []
+  }
+}

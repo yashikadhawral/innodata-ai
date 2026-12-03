@@ -1,0 +1,38 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..d3b593e 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,33 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def json(self, *, source: str = "stdout", **kwargs: t.Any) -> t.Any:
++        """Parse JSON from the result's output.
++
++        :param source: The source attribute to parse from. Valid values are
++            ``"stdout"``, ``"stderr"``, and ``"output"``.
++        :param kwargs: Additional keyword arguments passed to
++            :func:`json.loads`.
++
++        .. versionadded:: 8.6
++        """
++        import json
++
++        if source not in {"stdout", "stderr", "output"}:
++            raise ValueError(
++                f"Invalid source {source!r}, must be one of 'stdout', 'stderr', or 'output'."
++            )
++
++        text = getattr(self, source)
++
++        if not text or not text.strip():
++            raise ValueError(f"Cannot parse JSON from empty {source}.")
++
++        try:
++            return json.loads(text, **kwargs)
++        except json.JSONDecodeError as e:
++            raise ValueError(f"Could not decode JSON from {source}: {e}") from e
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "65d413a77b43752587c710efb57a9a6e5f410eab2ce88610b8d4480e1292b954",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 8.0,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `completion_transform` callback to parameters for post-processing completion items\n\nDevelopers frequently need to dynamically inject extra static completion items (such as `'none'`, `'auto'`, or dynamic wildcards), sort completions in custom orders, or sanitize help text for generated completion lists without rewriting entire custom `shell_complete` callbacks. Add a `completion_transform` callback parameter to parameters (`Parameter`, `Option`, `Argument`) that receives the list of generated completion items and returns a modified or filtered list right before formatting.\n\n## Requirements\n\n1. Add a `completion_transform` keyword argument to `click.Parameter`, `click.Option`, `click.Argument`, and their corresponding decorator functions (`@click.option`, `@click.argument`).\n2. The callable signature for `completion_transform` is:\n   ```python\n   def transform(ctx: Context, param: Parameter, items: list[CompletionItem]) -> list[CompletionItem]:\n       ...\n   ```\n3. `completion_transform` defaults to `None`. If `None`, completion items are returned unmodified.\n4. It is invoked inside `Parameter.shell_complete` after standard completion generation (either from type completion or from a custom `shell_complete` callback) but before results are returned to the shell completion machinery.\n5. If a custom `shell_complete` callback returns a list of strings instead of `CompletionItem` objects, the strings are first converted to `CompletionItem` objects, and then `completion_transform` receives the resulting `list[CompletionItem]`.\n6. Stored as an attribute on `Parameter` as `self.completion_transform`.\n\n## Example\n\n```python\nimport click\nfrom click.shell_completion import CompletionItem\n\ndef add_extra_completions(ctx, param, items):\n    return items + [CompletionItem(\"auto\"), CompletionItem(\"none\")]\n\n@click.command()\n@click.option(\"--mode\", type=click.Choice([\"fast\", \"slow\"]), completion_transform=add_extra_completions)\ndef cli(mode):\n    click.echo(mode)\n```\n\n```\n$ COMPLETE=bash_source cli\n```\n\nExisting behaviour must not change.\n</instruction>",
+  "usage": {
+    "input_tokens": 40001,
+    "output_tokens": 475,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

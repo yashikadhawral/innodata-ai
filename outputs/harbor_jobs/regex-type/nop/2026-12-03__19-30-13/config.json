@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__19-30-13",
+    "jobs_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type"
+        }
+    ]
+}

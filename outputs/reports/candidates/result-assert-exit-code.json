@@ -1,0 +1,77 @@
+{
+  "harbor": {},
+  "history": [
+    {
+      "fail_to_pass": 18,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "6 feature test(s) do not pass with the reference solution: ['tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_container_success[container0]', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_container_message', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_int_message', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout']\npytest output:\n..F..............FFFF.F.                                                 [100%]\n=================================== FAILURES ===================================\n_____________ test_assert_exit_code_container_success[container0] ______________\ntests/test_feature_result_assert_exit_code.py:36: in test_assert_exit_code_container_success\n    assert result.assert_exit_code(container) is None\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/testing.py:375: in assert_exit_code\n    raise AssertionError(msg)\nE   AssertionError: Exit code 2 not in [0, 1]\nE   \nE   Exception:\nE   Traceback (most recent call last):\nE     File \"/app/src/click/testing.py\", line 751, in invoke\nE       return_value = cli.main(args=args or (), prog_name=prog_name, **extra)\nE                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"/app/src/click/core.py\", line 1560, in main\nE       rv = self.invoke(ctx)\nE            ^^^^^^^^^^^^^^^^\nE     File \"/app/src/click/core.py\", line 1414, in invoke\nE       return ctx.invoke(self.callback, **ctx.params)\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"/app/src/click/core.py\", line 911, in invoke\nE       return callback(*args, **kwargs)\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"/app/tests/test_feature_result_assert_exit_code.py\", line 33, in cli\nE       sys.exit(2)\nE   SystemExit: 2\n__________________ test_assert_exit_code_failure_int_message ___________________\ntests/test_feature_result_assert_exit_code.py:76: in test_assert_exit_code_failure_int_message\n    assert str(exc_info.value) == \"Exit code 1 != 0\"\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 != 0'\nE     \nE     - Exit code 1 != 0\nE     + Exit code 1 != 0\nE     ?                 +\nE     + \nE     + Exception:\nE     + Traceback (most recent call last):...\nE     \nE     ...Full output truncated (15 lines hidden), use '-vv' to show\n_______________ test_assert_exit_code_failure_container_message ________________\ntests/test_feature_result_assert_exit_code.py:87: in test_assert_exit_code_failure_container_message\n    assert str(exc_info.value) == \"Exit code 1 not in [0, 2]\"\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 not in [0, 2]'\nE     \nE     - Exit code 1 not in [0, 2]\nE     + Exit code 1 not in [0, 2]\nE     ?                          +\nE     + \nE     + Exception:\nE     + Traceback (most recent call last):...\nE     \nE     ...Full output truncated (15 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_with_stdout ___________________\ntests/test_feature_result_assert_exit_code.py:100: in test_assert_exit_code_failure_with_stdout\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...Hello world\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stdout:\nE       Hello world\nE     + \nE     + ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_with_stderr ___________________\ntests/test_feature_result_assert_exit_code.py:113: in test_assert_exit_code_failure_with_stderr\n    assert str(exc_info.value) == expected_msg\nE   assert \"Exit code 1 ...mix_stderr'\\n\" == 'Exit code 1 ...or occurred\\n'\nE     \nE       Exit code 1 != 0\nE       \nE     - Stderr:\nE     - Error occurred\nE     + Exception:\nE     + Traceback (most recent call last):...\nE     \nE     ...Full output truncated (10 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_all_sections __________________\ntests/test_feature_result_assert_exit_code.py:148: in test_assert_exit_code_failure_all_sections\n    assert str(exc_info.value) == expected_msg\nE   assert \"Exit code 1 ...mix_stderr'\\n\" == \"Exit code 1 ...mix_stderr'\\n\"\nE     \nE       Exit code 1 not in [0, 2]\nE     - \nE     - Stdout:\nE     - Standard output line\nE     - \nE     - Stderr:...\nE     \nE     ...Full output truncated (14 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_container_success[container0]\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_int_message\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_container_message\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections\n6 failed, 18 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 0,
+      "validate_sec": 19.68,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 21,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout']\npytest output:\n...................FF.F.                                                 [100%]\n=================================== FAILURES ===================================\n__________________ test_assert_exit_code_failure_with_stdout ___________________\ntests/test_feature_result_assert_exit_code.py:108: in test_assert_exit_code_failure_with_stdout\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...stemExit: 1\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stdout:\nE       Hello world\nE     + \nE       ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_with_stderr ___________________\ntests/test_feature_result_assert_exit_code.py:123: in test_assert_exit_code_failure_with_stderr\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...stemExit: 1\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stderr:\nE       Error occurred\nE     + \nE       ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_all_sections __________________\ntests/test_feature_result_assert_exit_code.py:158: in test_assert_exit_code_failure_all_sections\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...Fatal error\\n' == 'Exit code 1 ...Fatal error\\n'\nE     \nE     Skipping 47 identical leading characters in diff, use -v to show\nE       put line\nE     + \nE       \nE       Stderr:\nE       Error output line...\nE     \nE     ...Full output truncated (19 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections\n3 failed, 21 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 1,
+      "validate_sec": 21.58,
+      "warnings": []
+    },
+    {
+      "repair_error": "<edit path='src/click/testing.py'> contains no SEARCH/REPLACE block",
+      "round": 2
+    },
+    {
+      "fail_to_pass": 21,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout']\npytest output:\n...................FF.F.                                                 [100%]\n=================================== FAILURES ===================================\n__________________ test_assert_exit_code_failure_with_stdout ___________________\ntests/test_feature_result_assert_exit_code.py:108: in test_assert_exit_code_failure_with_stdout\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...stemExit: 1\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stdout:\nE       Hello world\nE     + \nE       ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_with_stderr ___________________\ntests/test_feature_result_assert_exit_code.py:123: in test_assert_exit_code_failure_with_stderr\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...stemExit: 1\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stderr:\nE       Error occurred\nE     + \nE       ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_all_sections __________________\ntests/test_feature_result_assert_exit_code.py:158: in test_assert_exit_code_failure_all_sections\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...Fatal error\\n' == 'Exit code 1 ...Fatal error\\n'\nE     \nE     Skipping 47 identical leading characters in diff, use -v to show\nE       put line\nE     + \nE       \nE       Stderr:\nE       Error output line...\nE     \nE     ...Full output truncated (19 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections\n3 failed, 21 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 2,
+      "validate_sec": 26.74,
+      "warnings": []
+    },
+    {
+      "repair_error": "<edit path='src/click/testing.py'> contains no SEARCH/REPLACE block",
+      "round": 3
+    },
+    {
+      "fail_to_pass": 21,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr', 'tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout']\npytest output:\n...................FF.F.                                                 [100%]\n=================================== FAILURES ===================================\n__________________ test_assert_exit_code_failure_with_stdout ___________________\ntests/test_feature_result_assert_exit_code.py:108: in test_assert_exit_code_failure_with_stdout\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...stemExit: 1\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stdout:\nE       Hello world\nE     + \nE       ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_with_stderr ___________________\ntests/test_feature_result_assert_exit_code.py:123: in test_assert_exit_code_failure_with_stderr\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...stemExit: 1\\n' == 'Exit code 1 ...stemExit: 1\\n'\nE     \nE       Exit code 1 != 0\nE       \nE       Stderr:\nE       Error occurred\nE     + \nE       ...\nE     \nE     ...Full output truncated (17 lines hidden), use '-vv' to show\n__________________ test_assert_exit_code_failure_all_sections __________________\ntests/test_feature_result_assert_exit_code.py:158: in test_assert_exit_code_failure_all_sections\n    assert str(exc_info.value) == expected_msg\nE   AssertionError: assert 'Exit code 1 ...Fatal error\\n' == 'Exit code 1 ...Fatal error\\n'\nE     \nE     Skipping 47 identical leading characters in diff, use -v to show\nE       put line\nE     + \nE       \nE       Stderr:\nE       Error output line...\nE     \nE     ...Full output truncated (19 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stdout\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_with_stderr\nFAILED tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections\n3 failed, 21 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 3,
+      "validate_sec": 29.72,
+      "warnings": []
+    }
+  ],
+  "judge": {},
+  "lint": {},
+  "mutation": {},
+  "reason": "still failing after 3 repair rounds: 3 feature test(s) do not pass with the reference solution: ['tests/test_feature_result_assert_exit_code.py::test_assert_exit_code_failure_all_sections', 'tests/test_feature_result_assert_exit_code.py:",
+  "slug": "result-assert-exit-code",
+  "status": "rejected",
+  "task_dir": null,
+  "timings": {
+    "authoring_sec": 0.19,
+    "total_sec": 98.05
+  },
+  "validation": {}
+}

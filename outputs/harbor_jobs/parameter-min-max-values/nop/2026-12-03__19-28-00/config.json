@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__19-28-00",
+    "jobs_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/parameter-min-max-values/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/parameter-min-max-values"
+        }
+    ]
+}

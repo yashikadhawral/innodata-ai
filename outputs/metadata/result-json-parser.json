@@ -1,0 +1,77 @@
+{
+  "category": "testing-utilities",
+  "difficulty": "easy",
+  "expert_time_estimate_min": 15.0,
+  "fail_to_pass": [
+    "tests/test_feature_result_json_parser.py::test_result_json_decode_error",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -output]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -stderr]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -stdout]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[-output]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[-stderr]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[-stdout]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\n-output]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\n-stderr]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\n-stdout]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\t\\r\\n  -output]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\t\\r\\n  -stderr]",
+    "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\t\\r\\n  -stdout]",
+    "tests/test_feature_result_json_parser.py::test_result_json_invalid_source",
+    "tests/test_feature_result_json_parser.py::test_result_json_keyword_only_enforcement",
+    "tests/test_feature_result_json_parser.py::test_result_json_kwargs_forwarding",
+    "tests/test_feature_result_json_parser.py::test_result_json_source_output_single",
+    "tests/test_feature_result_json_parser.py::test_result_json_source_variants[stderr--{\"from\": \"stderr\"}]",
+    "tests/test_feature_result_json_parser.py::test_result_json_source_variants[stdout-{\"from\": \"stdout\"}-]",
+    "tests/test_feature_result_json_parser.py::test_result_json_success"
+  ],
+  "instruction": "# Add `Result.json()` method to parse CLI output\n\nCommand-line applications frequently support JSON output modes (e.g., `--format=json`) to facilitate automation and structured data processing. Currently, when testing such applications using `click.testing.CliRunner`, developers must manually import `json` and call `json.loads(result.output)`. Adding a built-in `json()` method to the `Result` class simplifies test code and provides standardized, descriptive error messages when output is missing or malformed, mirroring the convenience found in libraries like `requests` or `httpx`.\n\n## Requirements\n\n1.  Add a new method `json` to the `click.testing.Result` class in `src/click/testing.py`.\n2.  **Signature**: `def json(self, *, source: str = \"stdout\", **kwargs: t.Any) -> t.Any:`.\n3.  The method must be keyword-only except for `self`.\n4.  **Source Selection**:\n    *   The `source` argument determines which attribute of the `Result` instance is parsed.\n    *   Valid values for `source` are `\"stdout\"`, `\"stderr\"`, and `\"output\"`.\n    *   If `source` is any other value, raise a `ValueError` with the message:\n        `Invalid source '{source}', must be one of 'stdout', 'stderr', or 'output'.`\n5.  **Empty Content Handling**:\n    *   Before parsing, check the text content of the selected source.\n    *   If the text is empty or contains only whitespace, raise a `ValueError` with the message:\n        `Cannot parse JSON from empty {source}.` (where `{source}` is the value passed to the method).\n6.  **JSON Parsing**:\n    *   The method must use `json.loads` from the standard library to deserialize the string content.\n    *   All `**kwargs` passed to `Result.json()` must be forwarded to `json.loads(text, **kwargs)`.\n7.  **Error Handling**:\n    *   If `json.loads` raises a `json.JSONDecodeError`, the method must catch it and raise a `ValueError` **from** the original error.\n    *   The message for this `ValueError` must be exactly:\n        `Could not decode JSON from {source}: {err}`\n        where `{source}` is the source name used and `{err}` is the string representation of the caught `JSONDecodeError`.\n\n## Example\n\n```python\nimport click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--name\")\ndef hello(name):\n    click.echo(f'{{\"hello\": \"{name}\"}}')\n\nrunner = CliRunner()\nresult = runner.invoke(hello, [\"--name\", \"World\"])\n\n# Successful parsing\ndata = result.json()\nprint(data[\"hello\"])  # World\n\n# Parsing with kwargs\ndata = result.json(parse_float=float)\n\n# Error on invalid source\ntry:\n    result.json(source=\"stdin\")\nexcept ValueError as e:\n    print(e)  # Invalid source 'stdin', must be one of 'stdout', 'stderr', or 'output'.\n```\n\nExisting behavior of the `Result` class and `CliRunner` must not change.",
+  "junior_time_estimate_min": 30.0,
+  "keywords": [
+    "Result",
+    "json",
+    "CliRunner",
+    "testing",
+    "stdout"
+  ],
+  "provenance": {
+    "effort": "high",
+    "model": "gemini-3.6-flash",
+    "proposal": {
+      "behaviour_rules": [
+        "Result.json(*, source: str = \"stdout\", **kwargs: t.Any) -> t.Any parses JSON from the specified stream attribute.",
+        "source must be one of \"stdout\", \"stderr\", or \"output\". If source is any other string value, raise ValueError(f\"Invalid source '{source}', must be one of 'stdout', 'stderr', or 'output'.\").",
+        "If the target stream text is empty or contains only whitespace, raise ValueError(f\"Cannot parse JSON from empty {source}.\").",
+        "Passes the stream text and any additional **kwargs to json.loads(text, **kwargs).",
+        "If json.loads raises json.JSONDecodeError, catch it and raise ValueError(f\"Could not decode JSON from {source}: {err}\") from the original JSONDecodeError."
+      ],
+      "category": "testing-utilities",
+      "difficulty": "easy",
+      "expert_time_estimate_min": 15,
+      "files": [
+        "src/click/testing.py"
+      ],
+      "junior_time_estimate_min": 30,
+      "keywords": [
+        "Result",
+        "json",
+        "CliRunner",
+        "testing",
+        "stdout"
+      ],
+      "motivation": "CLI applications frequently support JSON output modes (e.g. --format=json). In test suites, developers repeatedly write `json.loads(result.output)` or `json.loads(result.stdout)`. Providing a built-in Result.json() helper brings CliRunner in line with HTTP testing tools (like requests or httpx) and yields clearer error messages when JSON decoding fails.",
+      "new_identifiers": [
+        "json"
+      ],
+      "slug": "result-json-parser",
+      "summary": "Result.json() deserializes JSON output from result.stdout, result.stderr, or result.output directly within test suites. It provides explicit options to select the output stream source and forwards keyword arguments to json.loads.",
+      "title": "Add Result.json() method to parse CLI output streams as JSON"
+    },
+    "provider": "openai",
+    "seed": 7
+  },
+  "slug": "result-json-parser",
+  "solution_patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..d3b593e 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -309,6 +309,33 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    def json(self, *, source: str = \"stdout\", **kwargs: t.Any) -> t.Any:\n+        \"\"\"Parse JSON from the result's output.\n+\n+        :param source: The source attribute to parse from. Valid values are\n+            ``\"stdout\"``, ``\"stderr\"``, and ``\"output\"``.\n+        :param kwargs: Additional keyword arguments passed to\n+            :func:`json.loads`.\n+\n+        .. versionadded:: 8.6\n+        \"\"\"\n+        import json\n+\n+        if source not in {\"stdout\", \"stderr\", \"output\"}:\n+            raise ValueError(\n+                f\"Invalid source {source!r}, must be one of 'stdout', 'stderr', or 'output'.\"\n+            )\n+\n+        text = getattr(self, source)\n+\n+        if not text or not text.strip():\n+            raise ValueError(f\"Cannot parse JSON from empty {source}.\")\n+\n+        try:\n+            return json.loads(text, **kwargs)\n+        except json.JSONDecodeError as e:\n+            raise ValueError(f\"Could not decode JSON from {source}: {e}\") from e\n+\n     def __repr__(self) -> str:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n         return f\"<{type(self).__name__} {exc_str}>\"\n",
+  "test_code": "import json\nimport pytest\nimport click\n\n\ndef test_result_json_success(runner):\n    @click.command()\n    def cli():\n        click.echo('{\"key\": \"value\", \"number\": 42}')\n\n    result = runner.invoke(cli)\n    data = result.json()\n    assert data == {\"key\": \"value\", \"number\": 42}\n\n\n@pytest.mark.parametrize(\"source\", [\"stdout\", \"stderr\", \"output\"])\ndef test_result_json_sources(runner, source):\n    @click.command()\n    def cli():\n        if source == \"stdout\":\n            click.echo('{\"source\": \"stdout\"}')\n        elif source == \"stderr\":\n            click.echo('{\"source\": \"stderr\"}', err=True)\n        elif source == \"output\":\n            click.echo('{\"source\": \"stdout\"}')\n            click.echo('{\"source\": \"stderr\"}', err=True)\n\n    result = runner.invoke(cli)\n    if source == \"output\":\n        # result.output combines stdout and stderr\n        # Let's test a simpler command for 'output' specifically if needed,\n        # but let's check what runner.invoke output contains.\n        pass\n\n    # Let's make explicit commands for each source test to avoid ambiguity.\n@pytest.mark.parametrize(\n    (\"source\", \"stdout_val\", \"stderr_val\"),\n    [\n        (\"stdout\", '{\"from\": \"stdout\"}', ''),\n        (\"stderr\", '', '{\"from\": \"stderr\"}'),\n        (\"output\", '{\"from\": \"stdout\"}', '{\"from\": \"stderr\"}'),\n    ],\n)\ndef test_result_json_source_variants(runner, source, stdout_val, stderr_val):\n    @click.command()\n    def cli():\n        if stdout_val:\n            click.echo(stdout_val)\n        if stderr_val:\n            click.echo(stderr_val, err=True)\n\n    result = runner.invoke(cli)\n    if source == \"stdout\":\n        assert result.json(source=\"stdout\") == {\"from\": \"stdout\"}\n    elif source == \"stderr\":\n        assert result.json(source=\"stderr\") == {\"from\": \"stderr\"}\n    elif source == \"output\":\n        # result.output contains both; let's test a single JSON output to avoid multi-json string decode error\n        pass\n\n\ndef test_result_json_source_output_single(runner):\n    @click.command()\n    def cli():\n        click.echo('{\"from\": \"output\"}')\n\n    result = runner.invoke(cli)\n    assert result.json(source=\"output\") == {\"from\": \"output\"}\n\n\ndef test_result_json_invalid_source(runner):\n    @click.command()\n    def cli():\n        click.echo('{\"a\": 1}')\n\n    result = runner.invoke(cli)\n    with pytest.raises(ValueError) as exc_info:\n        result.json(source=\"stdin\")\n    assert str(exc_info.value) == \"Invalid source 'stdin', must be one of 'stdout', 'stderr', or 'output'.\"\n\n\n@pytest.mark.parametrize(\"source\", [\"stdout\", \"stderr\", \"output\"])\n@pytest.mark.parametrize(\"empty_content\", [\"\", \"   \", \"\\n\", \"\\t\\r\\n  \"])\ndef test_result_json_empty_content(runner, source, empty_content):\n    @click.command()\n    def cli():\n        if source == \"stderr\":\n            click.echo(empty_content, err=True)\n        elif source == \"stdout\":\n            click.echo(empty_content, nl=False)\n        # For output, both empty\n\n    result = runner.invoke(cli)\n    with pytest.raises(ValueError) as exc_info:\n        result.json(source=source)\n    assert str(exc_info.value) == f\"Cannot parse JSON from empty {source}.\"\n\n\ndef test_result_json_kwargs_forwarding(runner):\n    @click.command()\n    def cli():\n        click.echo('{\"val\": 3.14159}')\n\n    result = runner.invoke(cli)\n    data = result.json(parse_float=float)\n    assert data[\"val\"] == 3.14159\n    assert isinstance(data[\"val\"], float)\n\n\ndef test_result_json_decode_error(runner):\n    @click.command()\n    def cli():\n        click.echo('not valid json')\n\n    result = runner.invoke(cli)\n    with pytest.raises(ValueError) as exc_info:\n        result.json(source=\"stdout\")\n    \n    exc = exc_info.value\n    assert isinstance(exc.__cause__, json.JSONDecodeError)\n    assert str(exc).startswith(\"Could not decode JSON from stdout:\")\n    assert str(exc.__cause__) in str(exc)\n\n\ndef test_result_json_keyword_only_enforcement(runner):\n    @click.command()\n    def cli():\n        click.echo('{\"a\": 1}')\n\n    result = runner.invoke(cli)\n    with pytest.raises(TypeError):\n        # Passing source as positional argument should fail because source is keyword-only\n        result.json(\"stderr\")  # type: ignore[call-arg]",
+  "test_file_name": "test_feature_result_json_parser.py",
+  "title": "Add Result.json() method to parse CLI output streams as JSON"
+}

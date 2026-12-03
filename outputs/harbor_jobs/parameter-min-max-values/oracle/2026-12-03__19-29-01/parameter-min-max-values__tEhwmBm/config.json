@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/parameter-min-max-values"
+    },
+    "trial_name": "parameter-min-max-values__tEhwmBm",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/parameter-min-max-values/oracle/2026-12-03__19-29-01",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "20cecf12-539a-409e-abe5-27f427d0fc3a"
+}

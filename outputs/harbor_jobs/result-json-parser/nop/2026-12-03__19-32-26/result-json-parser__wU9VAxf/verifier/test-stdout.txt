@@ -1,0 +1,30 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 20,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_result_json_parser.py::test_result_json_decode_error",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -output]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -stderr]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[   -stdout]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[-output]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[-stderr]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[-stdout]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\n-output]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\n-stderr]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\n-stdout]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\t\\r\\n  -output]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\t\\r\\n  -stderr]",
+      "tests/test_feature_result_json_parser.py::test_result_json_empty_content[\\t\\r\\n  -stdout]",
+      "tests/test_feature_result_json_parser.py::test_result_json_invalid_source",
+      "tests/test_feature_result_json_parser.py::test_result_json_keyword_only_enforcement",
+      "tests/test_feature_result_json_parser.py::test_result_json_kwargs_forwarding",
+      "tests/test_feature_result_json_parser.py::test_result_json_source_output_single",
+      "tests/test_feature_result_json_parser.py::test_result_json_source_variants[stderr--{\"from\": \"stderr\"}]",
+      "tests/test_feature_result_json_parser.py::test_result_json_source_variants[stdout-{\"from\": \"stdout\"}-]",
+      "tests/test_feature_result_json_parser.py::test_result_json_success"
+    ]
+  },
+  "pass_to_pass_failed": 0
+}

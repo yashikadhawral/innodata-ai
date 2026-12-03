@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/mutually-exclusive-options"
+    },
+    "trial_name": "mutually-exclusive-options__iXDegHj",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/nop/2026-12-03__19-25-46",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "94431055-be39-4de8-b6f1-99c16fa2c4ee"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/mutually-exclusive-options"
+    },
+    "trial_name": "mutually-exclusive-options__z5d2qRJ",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/oracle/2026-12-03__19-26-52",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "55fb7faa-7edc-415b-8bc1-6e1923d81140"
+}

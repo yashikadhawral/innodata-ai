@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/seed_tasks/duration-param-type"
+    },
+    "trial_name": "duration-param-type__UKe3Q9H",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/oracle/2026-12-02__14-53-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "422e7f49-7dfe-4b06-927c-44bd1daa6efb"
+}

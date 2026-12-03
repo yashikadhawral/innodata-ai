@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "click-task-factory/duration-param-type"
+version = "1.0.0"
+description = "Add a Duration parameter type that parses human-friendly time spans"
+authors = []
+keywords = ["click", "param-type", "timedelta", "parsing"]
+
+[metadata]
+author_name = "click-task-factory"
+author_email = "unknown"
+difficulty = "medium"
+category = "feature_development"
+tags = ["click", "param-types", "feature", "python"]
+expert_time_estimate_min = 25.0
+junior_time_estimate_min = 90.0
+repository = "https://github.com/pallets/click"
+repository_name = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+license = "BSD-3-Clause"
+task_type = "feature"
+feature_category = "param-types"
+fail_to_pass_count = 27
+pass_to_pass_count = 2434
+generator = "click-task-factory 1.0.0"
+generator_model = "human-seed"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && cd /app && git add -A && git diff --cached --binary cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- . ':(exclude)tests' > /logs/artifacts/agent.patch"
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

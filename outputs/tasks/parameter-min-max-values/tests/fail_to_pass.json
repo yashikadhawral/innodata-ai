@@ -1,0 +1,20 @@
+[
+  "tests/test_feature_parameter_min_max_values.py::test_cli_argument_min_max_values",
+  "tests/test_feature_parameter_min_max_values.py::test_cli_option_min_max_values",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Argument-kwargs1-min_values must be non-negative.]",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Argument-kwargs3-max_values must be non-negative.]",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Argument-kwargs5-min_values cannot be greater than max_values.]",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Option-kwargs0-min_values must be non-negative.]",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Option-kwargs2-max_values must be non-negative.]",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Option-kwargs4-min_values cannot be greater than max_values.]",
+  "tests/test_feature_parameter_min_max_values.py::test_constructor_validation_valid_equal_bounds",
+  "tests/test_feature_parameter_min_max_values.py::test_decorators_pass_min_max_values",
+  "tests/test_feature_parameter_min_max_values.py::test_parameter_attributes_custom",
+  "tests/test_feature_parameter_min_max_values.py::test_parameter_attributes_defaults",
+  "tests/test_feature_parameter_min_max_values.py::test_process_value_max_values_failure",
+  "tests/test_feature_parameter_min_max_values.py::test_process_value_min_values_failure",
+  "tests/test_feature_parameter_min_max_values.py::test_process_value_non_sequence_skips_validation",
+  "tests/test_feature_parameter_min_max_values.py::test_process_value_none_skips_validation",
+  "tests/test_feature_parameter_min_max_values.py::test_process_value_valid_sequence_length[list]",
+  "tests/test_feature_parameter_min_max_values.py::test_process_value_valid_sequence_length[tuple]"
+]

@@ -1,0 +1,35 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 21,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_false_accepts_empty_returns_default",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[False]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[True]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[NO]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[N]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[n]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_returns_false_when_abort_false[no]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[YES]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[Y]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[y]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_yes_returns_true[yes]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty[False]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_none_default_reprompts_on_empty[True]",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort",
+      "tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort_none_default"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": [],
+    "n_failed": 0
+  }
+}

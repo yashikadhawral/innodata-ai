@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type"
+    },
+    "trial_name": "regex-type__Qpvruc7",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/oracle/2026-12-03__19-31-14",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b3880812-a2dd-42c3-b0e7-1692f8d68d9e"
+}

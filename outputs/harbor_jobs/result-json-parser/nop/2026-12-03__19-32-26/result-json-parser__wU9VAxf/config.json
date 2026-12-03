@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/result-json-parser"
+    },
+    "trial_name": "result-json-parser__wU9VAxf",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/result-json-parser/nop/2026-12-03__19-32-26",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a27a0836-f462-4a94-aacb-ae452ed6585c"
+}

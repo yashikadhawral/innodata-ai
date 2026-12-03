@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/confirm-default-abort"
+    },
+    "trial_name": "confirm-default-abort__GNTC4Y6",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/nop/2026-12-03__19-23-42",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "940e621b-3ce2-4ad4-9b24-d000ebf3ccc5"
+}

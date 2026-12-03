@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "bba05b6537c203fa88dd8f5b74717db92cd13f46c44def26b6747328624cbd0d",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 6.6,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add custom command sorting and ordering to Group\n\nBy default, Click groups list subcommands alphabetically or in insertion order depending on Python version and registration style. Developers often want to curate subcommand display order logically (e.g., core commands first, advanced commands last) without fragile manual reordering. Add a sorting mechanism on `Group` to control how subcommands are listed in help output and during resolution, supporting custom key functions, declaration order preservation, or alphabetical sorting.\n\n## Requirements\n\n1. Add a `command_sorting` parameter to the `Group` constructor (in `src/click/core.py`), stored as an attribute `command_sorting` on the `Group` instance. Its default value is `\"alphabetical\"`.\n2. The `command_sorting` parameter accepts:\n   * A string `\"alphabetical\"`: subcommands are sorted alphabetically by their names (the existing default behaviour).\n   * A string `\"declaration\"`: subcommands are kept in the order they were registered/declared in the group (e.g., via `add_command` or decorators).\n   * A callable: a function taking a subcommand name string as input and returning a sorting key (equivalent to passing a `key` function to Python's `sorted()`), sorting the subcommand names accordingly.\n3. Update `Group.list_commands(ctx)` to respect `self.command_sorting`:\n   * When `command_sorting` is `\"alphabetical\"`, it returns `sorted(self.commands)`.\n   * When `command_sorting` is `\"declaration\"`, it returns the subcommand names in the order they were inserted into `self.commands`.\n   * When `command_sorting` is a callable, it returns `sorted(self.commands, key=self.command_sorting)`.\n4. If `command_sorting` is set to any unsupported type or invalid string (anything other than `\"alphabetical\"`, `\"declaration\"`, or a callable), `Group.__init__` (or setting the attribute) must raise a `ValueError`.\n5. Backwards compatibility is preserved: existing groups without an explicit `command_sorting` parameter default to `\"alphabetical\"`, keeping identical behavior to prior versions.\n\n## Example\n\n```python\nimport click\n\n@click.group(command_sorting=\"declaration\")\ndef cli():\n    pass\n\n@cli.command()\ndef zulu():\n    \"\"\"Z command.\"\"\"\n    pass\n\n@cli.command()\ndef alpha():\n    \"\"\"A command.\"\"\"\n    pass\n\n@cli.command()\ndef beta():\n    \"\"\"B command.\"\"\"\n    pass\n```\n\n```\n$ cli --help\nUsage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  zulu   Z command.\n  alpha  A command.\n  beta   B command.\n```\n\nDo not change the behaviour of any existing command, group collection, or parameter.\n</instruction>",
+  "usage": {
+    "input_tokens": 39954,
+    "output_tokens": 636,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

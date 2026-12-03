@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__19-31-14",
+    "jobs_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/regex-type/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/regex-type"
+        }
+    ]
+}

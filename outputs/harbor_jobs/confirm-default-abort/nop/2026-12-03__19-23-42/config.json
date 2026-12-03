@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__19-23-42",
+    "jobs_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/confirm-default-abort"
+        }
+    ]
+}

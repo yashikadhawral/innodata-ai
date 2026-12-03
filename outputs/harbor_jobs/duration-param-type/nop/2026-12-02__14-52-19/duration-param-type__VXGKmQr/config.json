@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/seed_tasks/duration-param-type"
+    },
+    "trial_name": "duration-param-type__VXGKmQr",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/nop/2026-12-02__14-52-19",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8fec3f69-9f60-4e2a-901e-ba9f4ca33ecb"
+}

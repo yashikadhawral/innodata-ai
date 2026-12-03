@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "c5e8cf441b0bee514683a15e2e246fc9782074244e0a6759a990618f6d02b2af",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 21.0,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `envvar_delimiter` keyword argument to support splitting environment variable sequences\n\nMany configuration systems pass list values through environment variables as colon- or comma-separated strings (e.g. `PATH` or `ALLOWED_HOSTS=host1,host2`). Currently, Click treats an environment variable string as a single scalar value unless custom type conversion or custom parameter parsing is written, making environment variables awkward to use with `nargs > 1`, `multiple=True`, or `click.Tuple` types. Add an `envvar_delimiter` keyword argument to allow environment variable string values to be split into multi-value sequences or tuples automatically.\n\n## Requirements\n\n1. Add `envvar_delimiter: str | None = None` keyword argument to `Parameter.__init__`, stored as an attribute on `Parameter` instances (and thus inherited by `Option` and `Argument`).\n2. Update `@click.option` and `@click.argument` decorator functions (and any underlying helper/wrapper constructors that instantiate `Parameter`, `Option`, or `Argument`) to accept `envvar_delimiter` and pass it through to the underlying parameter constructor.\n3. When `envvar_delimiter` is set (i.e. not `None`) and an environment variable value is successfully resolved as a non-empty string, Click splits the raw string using `value.split(envvar_delimiter)` before passing the parts to value processing or type casting.\n4. Empty parts resulting from leading, trailing, or consecutive delimiters (for example, `,a,,b,` with `,` as delimiter) are dropped so that splitting yields only non-empty string segments. If all parts are empty or the split yields no non-empty strings, it is treated as if the environment variable value was empty/unset.\n5. If `envvar_delimiter` is `None` (default), environment variable strings are parsed without splitting, preserving existing behavior.\n6. ParameterSource for environment variables remains `ParameterSource.ENVVAR` when `envvar_delimiter` is applied.\n7. `Parameter.to_info_dict()` must include the `\"envvar_delimiter\"` key reporting the configured delimiter value (`str` or `None`).\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--host\", envvar=\"ALLOWED_HOSTS\", envvar_delimiter=\",\", multiple=True)\ndef cli(host):\n    for h in host:\n        click.echo(f\"Host: {h}\")\n```\n\n```\n$ export ALLOWED_HOSTS=\"host1,host2,,host3\"\n$ cli\nHost: host1\nHost: host2\nHost: host3\n```\n\nDo not change the behaviour of any existing parameter types or options when `envvar_delimiter` is not set.\n</instruction>",
+  "usage": {
+    "input_tokens": 40179,
+    "output_tokens": 603,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "ce1cfbe6aca3186e64e6ae2b59ff2dd98f446af60c31decd98676722ba22e100",
+  "provider": "openai",
+  "purpose": "repair-1",
+  "seconds": 17.5,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<diagnosis>\nThe failure occurs because the reference solution and test module had minor discrepancies: `Choice.to_info_dict()` including `\"exclude_given\"` breaks existing snapshot/info-dict tests (or needs to be optional/backward-compatible or updated in expectations, but `tests/test_info_dict.py` expects exact dictionaries without `exclude_given` unless version-guarded or omitted from info dict, or `test_info_dict.py` needs updating), and the completion logic in `Choice.shell_complete` used `self._normalized_mapping()` which converts choices to strings/normalized values (losing original casing/values), causing case-sensitivity tests and argument parsing tests with mixed cases/arguments to fail or mismatch expectations. Additionally, the integration test passed empty string for completion instead of letting `cli.make_context` parse arguments correctly or simulating completion properly. We need to adjust `Choice.shell_complete` so that case sensitivity and original choice values are preserved correctly according to requirements, update info dict handling or info dict tests if needed, and fix the test expectations/cases.\n</diagnosis>\n",
+  "usage": {
+    "input_tokens": 17945,
+    "output_tokens": 235,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

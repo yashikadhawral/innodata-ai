@@ -1,0 +1,84 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_regex_import_and_repr __________________________
+tests/test_feature_regex_type.py:8: in test_regex_import_and_repr
+    regex_type = click.Regex(r"a+")
+                 ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+__________________________ test_regex_basic_matching ___________________________
+tests/test_feature_regex_type.py:16: in test_regex_basic_matching
+    @click.option("--code", type=click.Regex(r"[A-Z]{3}-\d{3}"))
+                                 ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+________________________ test_regex_precompiled_pattern ________________________
+tests/test_feature_regex_type.py:33: in test_regex_precompiled_pattern
+    @click.option("--num", type=click.Regex(compiled))
+                                ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+_____________________ test_regex_capture_groups[1-v1.2-1] ______________________
+tests/test_feature_regex_type.py:57: in test_regex_capture_groups
+    @click.option("--ver", type=click.Regex(r"v(?P<major>\d+)\.(?P<minor>\d+)", group=group))
+                                ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+___________________ test_regex_capture_groups[minor-v1.2-2] ____________________
+tests/test_feature_regex_type.py:57: in test_regex_capture_groups
+    @click.option("--ver", type=click.Regex(r"v(?P<major>\d+)\.(?P<minor>\d+)", group=group))
+                                ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+____________________ test_regex_capture_groups[0-v1.2-v1.2] ____________________
+tests/test_feature_regex_type.py:57: in test_regex_capture_groups
+    @click.option("--ver", type=click.Regex(r"v(?P<major>\d+)\.(?P<minor>\d+)", group=group))
+                                ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+__________________ test_regex_capture_groups[None-v1.2-v1.2] ___________________
+tests/test_feature_regex_type.py:57: in test_regex_capture_groups
+    @click.option("--ver", type=click.Regex(r"v(?P<major>\d+)\.(?P<minor>\d+)", group=group))
+                                ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+__________________________ test_regex_custom_message ___________________________
+tests/test_feature_regex_type.py:70: in test_regex_custom_message
+    type=click.Regex(
+         ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+___________________________ test_regex_to_info_dict ____________________________
+tests/test_feature_regex_type.py:84: in test_regex_to_info_dict
+    regex_type = click.Regex(r"foo-\d+", group=1)
+                 ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+_________________________ test_regex_metavar_and_help __________________________
+tests/test_feature_regex_type.py:93: in test_regex_metavar_and_help
+    @click.option("--item", type=click.Regex(r"\w+"))
+                                 ^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Regex
+=========================== short test summary info ============================
+FAILED tests/test_feature_regex_type.py::test_regex_import_and_repr - Attribu...
+FAILED tests/test_feature_regex_type.py::test_regex_basic_matching - Attribut...
+FAILED tests/test_feature_regex_type.py::test_regex_precompiled_pattern - Att...
+FAILED tests/test_feature_regex_type.py::test_regex_capture_groups[1-v1.2-1]
+FAILED tests/test_feature_regex_type.py::test_regex_capture_groups[minor-v1.2-2]
+FAILED tests/test_feature_regex_type.py::test_regex_capture_groups[0-v1.2-v1.2]
+FAILED tests/test_feature_regex_type.py::test_regex_capture_groups[None-v1.2-v1.2]
+FAILED tests/test_feature_regex_type.py::test_regex_custom_message - Attribut...
+FAILED tests/test_feature_regex_type.py::test_regex_to_info_dict - AttributeE...
+FAILED tests/test_feature_regex_type.py::test_regex_metavar_and_help - Attrib...
+10 failed in 0.14s

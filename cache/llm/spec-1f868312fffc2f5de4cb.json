@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "f3dbd16b54f4981d43ab107568115dd21e7bab792501c57979a41f0846927c52",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 7.2,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add `show_elapsed` keyword argument to progressbar()\n\nDevelopers using click progress bars often want to know how long a long-running batch operation took once it completes or while it is running, complementing the existing remaining time estimation (`show_eta`). Add a `show_elapsed` boolean flag to `click.progressbar()` that renders the total elapsed time in the info section alongside ETA and percentage.\n\n## Requirements\n\n1. Add `show_elapsed: bool = False` as a keyword argument to `click.progressbar()`, accepted in both overload signatures and the function implementation in `src/click/termui.py`. Forward `show_elapsed` to the underlying `ProgressBar` constructor.\n2. When `show_elapsed=True`, include the elapsed execution time in the progress bar's info section.\n3. The elapsed time format must match Click's standard time formatting (e.g., using `format_seconds` or equivalent internal time formatting used by progress bars, such as `HH:MM:SS` or `MM:SS` / seconds format as used by ETA).\n4. When multiple info items are present (such as percentage, position, elapsed time, and ETA), they must be joined by `info_sep`. The standard ordering among info components should place elapsed time appropriately alongside ETA and other metrics (e.g., appearing before or after ETA).\n5. The elapsed time updates dynamically on each step and remains visible in the final completed bar representation.\n6. Backwards compatibility: `show_elapsed` defaults to `False`, preserving exact existing progressbar info formatting when not explicitly enabled.\n\n## Example\n\n```python\nimport time\nimport click\n\n@click.command()\ndef cli():\n    with click.progressbar(range(3), label=\"Processing\", show_elapsed=True) as bar:\n        for x in bar:\n            time.sleep(0.5)\n\nif __name__ == \"__main__\":\n    cli()\n```\n\n```\n$ python cli.py\nProcessing  [##################]  0%  00:00  00:01\n```\n\nDo not change the behaviour of any existing progress bar features when `show_elapsed` is `False`.\n</instruction>",
+  "usage": {
+    "input_tokens": 12648,
+    "output_tokens": 476,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

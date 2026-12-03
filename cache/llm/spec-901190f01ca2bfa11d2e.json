@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "8c75315cb096f850473a99918eaf6155260c199c84783d97c7e43c6a782646fb",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 7.7,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add co-required options validation support\n\nComplex command-line interfaces often group related flags together, such as requiring both `--cert-file` and `--key-file` whenever SSL is configured, or neither. Enforcing this declaratively prevents incomplete configurations from reaching the command callback. Add support for co-required parameter groups, ensuring that if any option in a group is provided, all other companion options in that group must also be provided.\n\n## Requirements\n\n1. Add a new `co_required` parameter to `click.Option` and the `@click.option` decorator. It accepts a sequence of strings, where each string is the name or option declaration (or name/dest) of another option on the same command.\n2. Alternatively, parameter relationships can be specified by option name/dest strings (e.g. `co_required=[\"key_file\"]` or `co_required=[\"--key-file\"]`).\n3. When parsing arguments for a command, Click must inspect the parameter sources and values after parsing is complete. If any option belonging to a co-required group is present (i.e. explicitly provided by the user on the command line or via environment variables/default maps/defaults such that its value is considered present/non-missing), then every other option in that same co-required group must also be present and non-empty.\n4. If a companion parameter in a co-required set is missing when another parameter in the set is specified, raise a `UsageError` detailing which option was provided without its required companion. The exact error message format must be:\n\n   ```\n   Error: --key-file is required when --cert-file is specified.\n   ```\n\n   where the option names correspond to the primary option strings (or error hints) used in invocation.\n5. Co-required relationships are symmetric or mutual within the defined group: if option A is co-required with option B, specifying either A without B or B without A triggers the usage error. Groups can also contain multiple options.\n6. Help output, parameter metadata, and existing parameter validation must remain fully correct and unaffected.\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--cert-file\", type=click.Path(exists=True), co_required=[\"key-file\"])\n@click.option(\"--key-file\", type=click.Path(exists=True))\ndef cli(cert_file, key_file):\n    click.echo(\"SSL configured successfully\")\n```\n\n```\n$ cli --cert-file cert.pem\nError: --key-file is required when --cert-file is specified.\n```\n\nDo not change the behaviour of any existing option validation or command execution.\n</instruction>",
+  "usage": {
+    "input_tokens": 49188,
+    "output_tokens": 584,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

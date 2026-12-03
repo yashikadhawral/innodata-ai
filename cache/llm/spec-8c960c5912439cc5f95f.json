@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "e1a88adb89776a70c8d9fb6363b1cbec60a9f22b2c56fa31ab3a5c6d8be00481",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 16.5,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add custom column width control to HelpFormatter definition lists\n\nWhen options have extremely long spellings or combined metavars (e.g., `--very-long-option-name <VALUE1> <VALUE2>`), Click's default 30-character left column limit causes ugly wrapping where the help text gets pushed to the next line or misaligned. Developers need an easy way to adjust column widths globally or per command.\n\n## Requirements\n\n1. Add `options_col_max` and `options_col_spacing` keyword arguments to `Context.__init__` with default values of `None`. Store them as attributes `self.options_col_max` and `self.options_col_spacing` on the `Context` instance, inheriting values from the parent context if not specified (or defaulting to `None` at the root).\n2. Add `options_col_max` and `options_col_spacing` keyword arguments to `Command.__init__` with default values of `None`. Store them as attributes on the `Command` instance.\n3. Support `options_col_max` and `options_col_spacing` as keyword arguments in the `@click.command` (and `@click.group`, etc.) decorator, passing them through to the `Command` constructor.\n4. Update `Context.to_info_dict()` to include `\"options_col_max\"` and `\"options_col_spacing\"` in its returned dictionary. Update `Command.to_info_dict()` similarly.\n5. Update `Command.format_options` to pass `options_col_max` and `options_col_spacing` down to `HelpFormatter.write_dl`. If the `Command` instance attributes are `None`, fall back to looking up `ctx.options_col_max` and `ctx.options_col_spacing` from the current context. If those are also `None`, let `HelpFormatter.write_dl` use its own defaults.\n6. `HelpFormatter.write_dl` accepts optional `col_max` and `col_spacing` parameters (defaulting to `30` and `2` respectively) and uses them when computing table layouts and formatting rows.\n\n## Example\n\n```python\nimport click\n\n@click.command(options_col_max=45, options_col_spacing=4)\n@click.option(\"--very-long-option-name <VALUE>\", help=\"Does something important.\")\ndef cli(very_long_option_name):\n    pass\n```\n\n```\n$ cli --help\nUsage: cli [OPTIONS]\n\nOptions:\n    --very-long-option-name <VALUE>    Does something important.\n  --help                               Show this message and exit.\n```\n\nDo not change the behaviour of any existing definition list formatting when custom column parameters are not specified.\n</instruction>",
+  "usage": {
+    "input_tokens": 42881,
+    "output_tokens": 616,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

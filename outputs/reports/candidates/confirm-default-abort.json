@@ -1,0 +1,112 @@
+{
+  "harbor": {
+    "nop": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/confirm-default-abort -a nop -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/nop --no-delete -y",
+      "exit_code": 0,
+      "expected": 0.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/nop",
+      "passed": true,
+      "reward": 0.0
+    },
+    "oracle": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/tasks/confirm-default-abort -a oracle -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/oracle --no-delete -y",
+      "exit_code": 0,
+      "expected": 1.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/oracle",
+      "passed": true,
+      "reward": 1.0
+    },
+    "passed": true
+  },
+  "history": [
+    {
+      "fail_to_pass": 11,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "10 feature test(s) do not pass with the reference solution: ['tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[False]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[True]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort', 'tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort', 'tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort_none_default']\npytest output:\n...\n_when_abort_true[N] _\ntests/test_feature_confirm_default_abort.py:82: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO] _\ntests/test_feature_confirm_default_abort.py:82: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n___ test_confirm_default_is_abort_true_empty_input_always_raises_abort[True] ___\ntests/test_feature_confirm_default_abort.py:93: in test_confirm_default_is_abort_true_empty_input_always_raises_abort\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n__ test_confirm_default_is_abort_true_empty_input_always_raises_abort[False] ___\ntests/test_feature_confirm_default_abort.py:93: in test_confirm_default_is_abort_true_empty_input_always_raises_abort\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n______________ test_confirm_direct_function_call_default_is_abort ______________\ntests/test_feature_confirm_default_abort.py:99: in test_confirm_direct_function_call_default_is_abort\n    click.confirm(\"Prompt?\", default=False, default_is_abort=True)\nsrc/click/termui.py:337: in confirm\n    value = _readline_prompt(visible_prompt_func, prompt, err).lower().strip()\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/termui.py:105: in _readline_prompt\n    return func(text)\n           ^^^^^^^^^^\n/usr/local/lib/python3.12/site-packages/_pytest/capture.py:229: in read\n    raise OSError(\nE   OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.\n----------------------------- Captured stdout call -----------------------------\nPrompt? [y/N]: \n_______ test_confirm_direct_function_call_default_is_abort_none_default ________\ntests/test_feature_confirm_default_abort.py:105: in test_confirm_direct_function_call_default_is_abort_none_default\n    assert click.confirm(\"Prompt?\", default=None, default_is_abort=True) is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/termui.py:337: in confirm\n    value = _readline_prompt(visible_prompt_func, prompt, err).lower().strip()\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/termui.py:105: in _readline_prompt\n    return func(text)\n           ^^^^^^^^^^\n/usr/local/lib/python3.12/site-packages/_pytest/capture.py:229: in read\n    raise OSError(\nE   OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.\n----------------------------- Captured stdout call -----------------------------\nPrompt? [y/n]: \n=========================== short test summary info ============================\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[True]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[False]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_direct_function_call_default_is_abort_none_default\n10 failed, 11 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 0,
+      "validate_sec": 28.35,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 13,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "8 feature test(s) do not pass with the reference solution: ['tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[False]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[True]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no]', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort', 'tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort']\npytest output:\n...\nccepts_empty_raises_abort\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n_ test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort _\ntests/test_feature_confirm_default_abort.py:21: in test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n] _\ntests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no] _\ntests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N] _\ntests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n_ test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO] _\ntests/test_feature_confirm_default_abort.py:79: in test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n___ test_confirm_default_is_abort_true_empty_input_always_raises_abort[True] ___\ntests/test_feature_confirm_default_abort.py:89: in test_confirm_default_is_abort_true_empty_input_always_raises_abort\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n__ test_confirm_default_is_abort_true_empty_input_always_raises_abort[False] ___\ntests/test_feature_confirm_default_abort.py:89: in test_confirm_default_is_abort_true_empty_input_always_raises_abort\n    assert isinstance(result.exception, click.Abort)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(1), <class 'click.exceptions.Abort'>)\nE    +    where SystemExit(1) = <Result SystemExit(1)>.exception\nE    +    and   <class 'click.exceptions.Abort'> = click.Abort\n=========================== short test summary info ============================\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_false_accepts_empty_raises_abort\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_with_default_true_accepts_empty_raises_abort\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[n]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[no]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[N]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_explicit_no_raises_abort_when_abort_true[NO]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[True]\nFAILED tests/test_feature_confirm_default_abort.py::test_confirm_default_is_abort_true_empty_input_always_raises_abort[False]\n8 failed, 13 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 1,
+      "validate_sec": 29.38,
+      "warnings": []
+    },
+    {
+      "fail_to_pass": 21,
+      "judge": {
+        "clarity": 5,
+        "hidden_requirements": [],
+        "realism": 5,
+        "scope": 5,
+        "spec_test_alignment": 5,
+        "summary": "The task is exceptionally clear, realistic, perfectly scoped, and well-covered by robust tests that directly align with the specification.",
+        "test_strength": 5
+      },
+      "non_discriminating": [],
+      "ok": true,
+      "pass_to_pass": 2434,
+      "problems": [],
+      "regressions": [],
+      "round": 2,
+      "validate_sec": 29.36,
+      "warnings": []
+    }
+  ],
+  "judge": {
+    "clarity": 5,
+    "hidden_requirements": [],
+    "realism": 5,
+    "scope": 5,
+    "spec_test_alignment": 5,
+    "summary": "The task is exceptionally clear, realistic, perfectly scoped, and well-covered by robust tests that directly align with the specification.",
+    "test_strength": 5
+  },
+  "lint": {
+    "exit_code": 0,
+    "findings": []
+  },
+  "mutation": {
+    "by_operator": {
+      "if-negate": "1/1",
+      "raise-drop": "1/1"
+    },
+    "killed": 2,
+    "score": 1.0,
+    "survivors": [],
+    "total": 2
+  },
+  "reason": "",
+  "slug": "confirm-default-abort",
+  "status": "accepted",
+  "task_dir": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/confirm-default-abort",
+  "timings": {
+    "authoring_sec": 0.09,
+    "harbor_sec": 150.73,
+    "mutation_sec": 3.11,
+    "repair_rounds": 2,
+    "total_sec": 248.82
+  },
+  "validation": {
+    "fail_to_pass": 21,
+    "non_discriminating": [],
+    "ok": true,
+    "pass_to_pass": 2434,
+    "problems": [],
+    "regressions": [],
+    "warnings": []
+  }
+}

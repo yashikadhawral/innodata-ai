@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "8c532fbe25ad738c50f8524aad804c50fc7f8a584e9ed32463c8e960c9433094",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 4.6,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add a `max_attempts` keyword argument to `prompt()`\n\nWhen prompting users interactively, scripts often want to prevent infinite loops caused by continuous invalid input or typos. Adding a retry limit makes robust CLI error handling much cleaner without requiring boilerplate wrapper loops around `prompt()`. Add a `max_attempts` keyword argument to `click.prompt()` that restricts how many times a user can supply an invalid input before an exception is raised.\n\n## Requirements\n\n1. Add `max_attempts: int | None = None` as a keyword argument to `click.prompt()`.\n2. If `max_attempts` is provided as an integer less than `1` (e.g. `0` or negative), raise a `ValueError` immediately upon calling `prompt()`.\n3. An \"attempt\" is counted whenever the user enters a value that fails validation. Specifically, validation failure includes:\n   * Type conversion errors raised by the parameter type or `value_proc`.\n   * Failed confirmation prompts when `confirmation_prompt` is enabled (i.e. when the two entered values do not match).\n   * Empty inputs when no default is provided count as attempting to enter a value (re-prompting), though empty input handling follows standard blank-input behavior.\n4. Each time a validation error occurs, the remaining attempt counter decrements. If the user reaches `max_attempts` total invalid inputs, `prompt()` raises a `click.UsageError` with the exact message:\n\n   ```\n   Maximum number of prompt attempts exceeded.\n   ```\n\n5. Successful input resets or stops the attempt counter and returns the parsed value normally.\n6. If `max_attempts` is `None` (the default), prompting continues indefinitely upon invalid input, preserving existing behavior.\n\n## Example\n\n```python\nimport click\n\n@click.command()\ndef cli():\n    age = click.prompt(\"Enter your age\", type=int, max_attempts=3)\n    click.echo(f\"Your age is {age}\")\n```\n\n```\n$ cli\nEnter your age: abc\nError: 'abc' is not a valid integer.\nEnter your age: foo\nError: 'foo' is not a valid integer.\nEnter your age: bar\nError: 'bar' is not a valid integer.\nError: Maximum number of prompt attempts exceeded.\n```\n\nDo not change the behaviour of any existing prompt options or functionality when `max_attempts` is not specified.\n</instruction>",
+  "usage": {
+    "input_tokens": 12765,
+    "output_tokens": 531,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

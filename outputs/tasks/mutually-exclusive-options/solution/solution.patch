@@ -1,0 +1,130 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..46bd8a0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,71 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _validate_mutually_exclusive(self, ctx: Context, params: cabc.Sequence[Parameter]) -> None:
++        """Validate that at most one option belonging to each mutually exclusive
++        group or pair is provided with a non-default source.
++        """
++        groups: dict[str, list[Parameter]] = {}
++        pairs: list[tuple[Parameter, Parameter]] = []
++
++        for param in params:
++            if not isinstance(param, Option) or not param.mutually_exclusive:
++                continue
++
++            me = param.mutually_exclusive
++            if isinstance(me, str):
++                groups.setdefault(me, []).append(param)
++            elif isinstance(me, cabc.Iterable):
++                for item in me:
++                    if isinstance(item, str) and (item.startswith("-") or not item.isidentifier()):
++                        target_param = None
++                        for p in params:
++                            if isinstance(p, Option) and (item in p.opts or item in p.secondary_opts or item == p.name or f"--{p.name.replace('_', '-')}" == item or f"-{p.name.replace('_', '-')}" == item):
++                                target_param = p
++                                break
++                        if target_param is not None:
++                            pairs.append((param, target_param))
++                    else:
++                        groups.setdefault(str(item), []).append(param)
++
++        for group_name, group_params in groups.items():
++            provided = []
++            for p in group_params:
++                source = ctx.get_parameter_source(p.name)
++                if source is not None and source < ParameterSource.DEFAULT:
++                    provided.append(p)
++            if len(provided) > 1:
++                hints = [p.opts[0] if p.opts else p.name for p in provided]
++                raise UsageError(
++                    _("{opt1} and {opt2} are mutually exclusive.").format(
++                        opt1=hints[0], opt2=hints[1]
++                    ),
++                    ctx,
++                )
++
++        seen_pairs = set()
++        for p1, p2 in pairs:
++            pair_key = frozenset([p1.name, p2.name])
++            if pair_key in seen_pairs:
++                continue
++            seen_pairs.add(pair_key)
++
++            s1 = ctx.get_parameter_source(p1.name)
++            s2 = ctx.get_parameter_source(p2.name)
++
++            provided1 = s1 is not None and s1 < ParameterSource.DEFAULT
++            provided2 = s2 is not None and s2 < ParameterSource.DEFAULT
++
++            if provided1 and provided2:
++                h1 = p1.opts[0] if p1.opts else p1.name
++                h2 = p2.opts[0] if p2.opts else p2.name
++                raise UsageError(
++                    _("{opt1} and {opt2} are mutually exclusive.").format(
++                        opt1=h1, opt2=h2
++                    ),
++                    ctx,
++                )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1371,9 +1436,12 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params_to_process = iter_params_for_processing(param_order, self.get_params(ctx))
++        for param in params_to_process:
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._validate_mutually_exclusive(ctx, params_to_process)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2324,6 +2392,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    mutually_exclusive: str | cabc.Sequence[str] | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2421,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        mutually_exclusive: str | cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2452,7 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.mutually_exclusive = mutually_exclusive
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2999,6 +3070,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3007,6 +3079,7 @@ class Option(Parameter):
+             multiple=multiple,
+             deprecated=deprecated,
+             help=help,
++            mutually_exclusive=mutually_exclusive,
+             **attrs,
+         )
+ 

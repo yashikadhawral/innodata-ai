@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__19-26-52",
+    "jobs_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/mutually-exclusive-options/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/mutually-exclusive-options"
+        }
+    ]
+}

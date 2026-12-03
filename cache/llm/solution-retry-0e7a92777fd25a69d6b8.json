@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "9c9a426dbaefe46729fe5eb587095749e4c2fcfef4004dd8d5d6f0b24b2ada5c",
+  "provider": "openai",
+  "purpose": "solution-retry",
+  "seconds": 3.9,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "An implementation of `shell_complete_cache` has been added to `click.shell_completion` and exported in the top-level package and completion module.\n\n<edit path=\"src/click/shell_completion.py\">\n<<<<<<< SEARCH\nfrom .utils import echo\n=======\nfrom .utils import echo\n\n\ndef shell_complete_cache(\n    completer: t.Callable[\n        [Context, Parameter, str], list[CompletionItem[t.Any]] | list[str]\n    ]\n) -> t.Callable[[Context, Parameter, str], list[CompletionItem[t.Any]]]:\n    \"\"\"Decorator for custom completer functions to cache completion responses\n    keyed by the `incomplete` string and relevant context state for the\n    duration of the completion process.\n\n    .. versionadded:: 8.5.2\n    \"\"\"\n    cache: dict[tuple[t.Any, ...], list[CompletionItem[t.Any]]] = {}\n\n    def cached_completer(\n        ctx: Context, param: Parameter, incomplete: str\n    ) -> list[CompletionItem[t.Any]]:\n        cache_key = (incomplete, tuple(sorted(ctx.params.items())))\n\n        if cache_key in cache:\n            return cache[cache_key]\n\n        results = completer(ctx, param, incomplete)\n\n        if results and isinstance(results[0], str):\n            item_results = [CompletionItem(c) for c in results]\n        else:\n            item_results = t.cast(\"list[CompletionItem[t.Any]]\", results)\n\n        cache[cache_key] = item_results\n        return item_results\n\n    return cached_completer\n>>>>>>> REPLACE\n</edit>\n\n<edit path=\"src/click/__init__.py\">\n<<<<<<< SEARCH\nfrom .core import Argument as Argument\n=======\nfrom .core import Argument as Argument\nfrom .shell_completion import shell_complete_cache as shell_complete_cache\n>>>>>>> REPLACE\n</edit>",
+  "usage": {
+    "input_tokens": 46712,
+    "output_tokens": 442,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

@@ -1,0 +1,81 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_mutually_exclusive_group_string _____________________
+tests/test_feature_mutually_exclusive_options.py:9: in test_mutually_exclusive_group_string
+    @click.option("--oauth-token", mutually_exclusive="auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+____________________ test_mutually_exclusive_list_reference ____________________
+tests/test_feature_mutually_exclusive_options.py:30: in test_mutually_exclusive_list_reference
+    @click.option("--foo", mutually_exclusive=["--bar"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+___________________ test_mutually_exclusive_ignores_defaults ___________________
+tests/test_feature_mutually_exclusive_options.py:56: in test_mutually_exclusive_ignores_defaults
+    @click.option("--bar", default="default-bar", mutually_exclusive="group")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+____________________ test_mutually_exclusive_three_options _____________________
+tests/test_feature_mutually_exclusive_options.py:81: in test_mutually_exclusive_three_options
+    @click.option("--c", mutually_exclusive="grp")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+_________________ test_mutually_exclusive_environment_variable _________________
+tests/test_feature_mutually_exclusive_options.py:97: in test_mutually_exclusive_environment_variable
+    @click.option("--oauth-token", envvar="CLI_OAUTH_TOKEN", mutually_exclusive="auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+_____________________ test_mutually_exclusive_default_map ______________________
+tests/test_feature_mutually_exclusive_options.py:109: in test_mutually_exclusive_default_map
+    @click.option("--oauth-token", mutually_exclusive="auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+___________________ test_mutually_exclusive_help_unaffected ____________________
+tests/test_feature_mutually_exclusive_options.py:121: in test_mutually_exclusive_help_unaffected
+    @click.option("--oauth-token", mutually_exclusive="auth", help="OAuth Token.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'
+=========================== short test summary info ============================
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_group_string
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_list_reference
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_ignores_defaults
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_three_options
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_environment_variable
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_default_map
+FAILED tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_help_unaffected
+7 failed in 0.30s

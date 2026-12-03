@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "6ecf3fb243393b3785623e454c59d08b9fedcebdffbc8fc14696530f7668869c",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 3.2,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\"clarity\": 4, \"spec_test_alignment\": 4, \"realism\": 5, \"scope\": 5, \"test_strength\": 5, \"hidden_requirements\": [\"The test suite expects the `parameter_source_priority` attribute to be set on `Context` as a list containing specific `ParameterSource` enum members in default order (`PROMPT`, `COMMANDLINE`, `ENVIRONMENT`, `DEFAULT_MAP`, `DEFAULT`), and expects this attribute to be propagated to subcontexts.\"], \"summary\": \"Well-scoped and realistic Click feature task with clean architecture, though it requires specific attribute names and defaults that were slightly underspecified.\"}\n```",
+  "usage": {
+    "input_tokens": 3312,
+    "output_tokens": 145,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

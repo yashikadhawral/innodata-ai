@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "197382834d478a0bfd4b2a562258ebba4f6912b8ca5fdaf2981e8916499333a1",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 26.3,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add parameter_source inspection or fallback source priority customization\n\nBy default, Click has a fixed precedence hierarchy for parameter sources: command-line options override environment variables, which override `default_map`, which override defaults. Advanced CLI developers often need to inspect the exact winning source or customize whether environment variables take precedence over `default_map` or vice versa depending on deployment profiles.\n\n## Requirements\n\n1. Add a `parameter_source_priority` attribute or context setting, or add helper methods on `Context` to query parameter resolution precedence.\n2. Ensure `get_parameter_source(name)` accurately reflects whether a value originated from `ParameterSource.DEFAULT_MAP`, `ParameterSource.ENVVAR`, `ParameterSource.COMMANDLINE`, or `ParameterSource.DEFAULT`.\n3. If `ParameterSource` lookup is queried for a parameter set via `default_map`, return `ParameterSource.DEFAULT_MAP` even if an environment variable was also present, respecting the active resolution order.\n4. No breaking changes to existing `ParameterSource` enum members or return values of `get_parameter_source()`.\n\n## Example\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--count\", envvar=\"MY_COUNT\", default=10)\n@click.pass_context\ndef cli(ctx, count):\n    click.echo(f\"count: {count}\")\n    click.echo(f\"source: {ctx.get_parameter_source('count').name}\")\n\nif __name__ == \"__main__\":\n    cli()\n```\n\n```\n$ MY_COUNT=20 python script.py\ncount: 20\nsource: ENVIRONMENT\n```\n\nExisting behaviour must not change.\n</instruction>",
+  "usage": {
+    "input_tokens": 40045,
+    "output_tokens": 372,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

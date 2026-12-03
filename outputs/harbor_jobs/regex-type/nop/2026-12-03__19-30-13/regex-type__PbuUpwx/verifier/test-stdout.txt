@@ -1,0 +1,20 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 10,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature_regex_type.py::test_regex_basic_matching",
+      "tests/test_feature_regex_type.py::test_regex_capture_groups[0-v1.2-v1.2]",
+      "tests/test_feature_regex_type.py::test_regex_capture_groups[1-v1.2-1]",
+      "tests/test_feature_regex_type.py::test_regex_capture_groups[None-v1.2-v1.2]",
+      "tests/test_feature_regex_type.py::test_regex_capture_groups[minor-v1.2-2]",
+      "tests/test_feature_regex_type.py::test_regex_custom_message",
+      "tests/test_feature_regex_type.py::test_regex_import_and_repr",
+      "tests/test_feature_regex_type.py::test_regex_metavar_and_help",
+      "tests/test_feature_regex_type.py::test_regex_precompiled_pattern",
+      "tests/test_feature_regex_type.py::test_regex_to_info_dict"
+    ]
+  },
+  "pass_to_pass_failed": 0
+}

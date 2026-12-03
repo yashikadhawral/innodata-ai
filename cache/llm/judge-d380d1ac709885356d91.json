@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "ebe1e2fe95e1076846ff01d974a12a3c443b2b08729c418d2a056a603e0256ec",
+  "provider": "openai",
+  "purpose": "judge",
+  "seconds": 34.7,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "```json\n{\"clarity\": 4, \"spec_test_alignment\": 5, \"realism\": 4, \"scope\": 5, \"test_strength\": 5, \"hidden_requirements\": [\"The mapping logic to resolve a string (e.g., '--foo') in the `mutually_exclusive` list to a parameter object must be inferred (e.g., checking against `p.opts` and `p.name`).\", \"The symmetry of mutual exclusivity in list-based declarations (if A excludes B, then B excludes A) is implied by the term 'pairs' but not explicitly stated as a one-sided requirement.\", \"The specific exception message vs. CLI output: The `UsageError` message itself should not include the 'Error: ' prefix, as Click's error handler adds it automatically.\"], \"summary\": \"A well-structured task that adds a frequently requested feature to Click with precise requirements on validation logic and error messaging.\"}\n```",
+  "usage": {
+    "input_tokens": 3973,
+    "output_tokens": 205,
+    "served_by": "gemini-3-flash-preview",
+    "stop_reason": "stop"
+  }
+}

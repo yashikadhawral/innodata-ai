@@ -1,0 +1,149 @@
+FFFFFFFFFFFFFFFFFF                                                       [100%]
+=================================== FAILURES ===================================
+______________________ test_parameter_attributes_defaults ______________________
+tests/test_feature_parameter_min_max_values.py:19: in test_parameter_attributes_defaults
+    assert opt.min_values is None
+           ^^^^^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'min_values'
+_______________________ test_parameter_attributes_custom _______________________
+tests/test_feature_parameter_min_max_values.py:28: in test_parameter_attributes_custom
+    opt = click.Option(["--foo"], min_values=2, max_values=5)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_____________________ test_decorators_pass_min_max_values ______________________
+tests/test_feature_parameter_min_max_values.py:43: in test_decorators_pass_min_max_values
+    @click.argument("files", nargs=-1, min_values=1, max_values=3)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_ test_constructor_validation_invalid_bounds[Option-kwargs0-min_values must be non-negative.] _
+tests/test_feature_parameter_min_max_values.py:78: in test_constructor_validation_invalid_bounds
+    cls(["--foo"], **kwargs)
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_ test_constructor_validation_invalid_bounds[Argument-kwargs1-min_values must be non-negative.] _
+tests/test_feature_parameter_min_max_values.py:80: in test_constructor_validation_invalid_bounds
+    cls(["foo"], **kwargs)
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_ test_constructor_validation_invalid_bounds[Option-kwargs2-max_values must be non-negative.] _
+tests/test_feature_parameter_min_max_values.py:78: in test_constructor_validation_invalid_bounds
+    cls(["--foo"], **kwargs)
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'max_values'
+_ test_constructor_validation_invalid_bounds[Argument-kwargs3-max_values must be non-negative.] _
+tests/test_feature_parameter_min_max_values.py:80: in test_constructor_validation_invalid_bounds
+    cls(["foo"], **kwargs)
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'max_values'
+_ test_constructor_validation_invalid_bounds[Option-kwargs4-min_values cannot be greater than max_values.] _
+tests/test_feature_parameter_min_max_values.py:78: in test_constructor_validation_invalid_bounds
+    cls(["--foo"], **kwargs)
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_ test_constructor_validation_invalid_bounds[Argument-kwargs5-min_values cannot be greater than max_values.] _
+tests/test_feature_parameter_min_max_values.py:80: in test_constructor_validation_invalid_bounds
+    cls(["foo"], **kwargs)
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+________________ test_constructor_validation_valid_equal_bounds ________________
+tests/test_feature_parameter_min_max_values.py:86: in test_constructor_validation_valid_equal_bounds
+    opt = click.Option(["--foo"], min_values=2, max_values=2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+____________________ test_process_value_min_values_failure _____________________
+tests/test_feature_parameter_min_max_values.py:92: in test_process_value_min_values_failure
+    opt = click.Option(["--tag"], multiple=True, min_values=2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+____________________ test_process_value_max_values_failure _____________________
+tests/test_feature_parameter_min_max_values.py:101: in test_process_value_max_values_failure
+    opt = click.Option(["--tag"], multiple=True, max_values=3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'max_values'
+_______________ test_process_value_valid_sequence_length[tuple] ________________
+tests/test_feature_parameter_min_max_values.py:111: in test_process_value_valid_sequence_length
+    opt = click.Option(["--tag"], multiple=True, min_values=1, max_values=3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+________________ test_process_value_valid_sequence_length[list] ________________
+tests/test_feature_parameter_min_max_values.py:111: in test_process_value_valid_sequence_length
+    opt = click.Option(["--tag"], multiple=True, min_values=1, max_values=3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+___________________ test_process_value_none_skips_validation ___________________
+tests/test_feature_parameter_min_max_values.py:119: in test_process_value_none_skips_validation
+    opt = click.Option(["--tag"], min_values=2, max_values=4)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_______________ test_process_value_non_sequence_skips_validation _______________
+tests/test_feature_parameter_min_max_values.py:126: in test_process_value_non_sequence_skips_validation
+    opt = click.Option(["--name"], min_values=10, max_values=20)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+________________________ test_cli_option_min_max_values ________________________
+tests/test_feature_parameter_min_max_values.py:134: in test_cli_option_min_max_values
+    @click.option("--tag", "-t", multiple=True, min_values=2, max_values=4)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+_______________________ test_cli_argument_min_max_values _______________________
+tests/test_feature_parameter_min_max_values.py:153: in test_cli_argument_min_max_values
+    @click.argument("files", nargs=-1, min_values=1, max_values=2)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'min_values'
+=========================== short test summary info ============================
+FAILED tests/test_feature_parameter_min_max_values.py::test_parameter_attributes_defaults
+FAILED tests/test_feature_parameter_min_max_values.py::test_parameter_attributes_custom
+FAILED tests/test_feature_parameter_min_max_values.py::test_decorators_pass_min_max_values
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Option-kwargs0-min_values must be non-negative.]
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Argument-kwargs1-min_values must be non-negative.]
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Option-kwargs2-max_values must be non-negative.]
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Argument-kwargs3-max_values must be non-negative.]
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Option-kwargs4-min_values cannot be greater than max_values.]
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_invalid_bounds[Argument-kwargs5-min_values cannot be greater than max_values.]
+FAILED tests/test_feature_parameter_min_max_values.py::test_constructor_validation_valid_equal_bounds
+FAILED tests/test_feature_parameter_min_max_values.py::test_process_value_min_values_failure
+FAILED tests/test_feature_parameter_min_max_values.py::test_process_value_max_values_failure
+FAILED tests/test_feature_parameter_min_max_values.py::test_process_value_valid_sequence_length[tuple]
+FAILED tests/test_feature_parameter_min_max_values.py::test_process_value_valid_sequence_length[list]
+FAILED tests/test_feature_parameter_min_max_values.py::test_process_value_none_skips_validation
+FAILED tests/test_feature_parameter_min_max_values.py::test_process_value_non_sequence_skips_validation
+FAILED tests/test_feature_parameter_min_max_values.py::test_cli_option_min_max_values
+FAILED tests/test_feature_parameter_min_max_values.py::test_cli_argument_min_max_values
+18 failed in 0.97s

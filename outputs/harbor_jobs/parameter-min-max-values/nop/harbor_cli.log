@@ -1,0 +1,25 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:47 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 49s
+Results written to /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/parameter-min-max-values/nop/202
+6-12-03__19-28-00/result.json
+Inspect results by running `harbor view /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/parameter-min-max-values/nop`
+Share results by running `harbor upload /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/parameter-min-max-values/nop/202
+6-12-03__19-28-00`
+

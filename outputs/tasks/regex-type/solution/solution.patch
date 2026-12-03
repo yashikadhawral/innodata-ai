@@ -1,0 +1,105 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..207e13b 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -63,6 +63,7 @@ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
++from .types import Regex as Regex
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..d704604 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -907,6 +907,88 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++if t.TYPE_CHECKING:
++    class RegexInfoDict(ParamTypeInfoDict):
++        pattern: str
++        group: int | str | None
++else:
++    class RegexInfoDict(ParamTypeInfoDict):
++        pattern: t.Any
++        group: t.Any
++
++
++class Regex(ParamType[t.Any]):
++    """The Regex type validates input strings against a compiled regular
++    expression and optionally returns specific capture groups or named groups
++    as the converted value.
++
++    :param pattern: A regular expression string or a pre-compiled
++        :class:`re.Pattern` object.
++    :param group: Optional integer index or string name specifying which
++        capture group to extract and return. If ``None``, the full matched
++        string is returned.
++    :param message: Optional custom error message format string used when
++        validation fails.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name = "regex"
++
++    pattern: t.Pattern[str]
++    group: int | str | None
++    message: str | None
++
++    def __init__(
++        self,
++        pattern: str | t.Pattern[str],
++        group: int | str | None = None,
++        message: str | None = None,
++    ) -> None:
++        import re
++
++        if isinstance(pattern, str):
++            self.pattern = re.compile(pattern)
++        else:
++            self.pattern = pattern
++
++        self.group = group
++        self.message = message
++
++    def to_info_dict(self) -> RegexInfoDict:
++        return {
++            "pattern": self.pattern.pattern,
++            "group": self.group,
++            **super().to_info_dict(),
++        }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        import re
++
++        str_value = value if isinstance(value, str) else str(value)
++        match = re.fullmatch(self.pattern, str_value)
++
++        if match is None:
++            msg = self.message
++            if msg is None:
++                msg = "{value!r} is not a valid value for pattern {pattern!r}."
++            self.fail(
++                msg.format(value=value, pattern=self.pattern.pattern),
++                param,
++                ctx,
++            )
++
++        if self.group is not None:
++            return match.group(self.group)
++
++        return match.group(0)
++
++    def __repr__(self) -> str:
++        return f"Regex({self.pattern.pattern!r})"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

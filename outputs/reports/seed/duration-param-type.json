@@ -1,0 +1,57 @@
+{
+  "harbor": {
+    "nop": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/seed_tasks/duration-param-type -a nop -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/nop --no-delete -y",
+      "exit_code": 0,
+      "expected": 0.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/nop",
+      "passed": true,
+      "reward": 0.0
+    },
+    "oracle": {
+      "command": "/home/yo/harbor-venv/bin/harbor run -p /mnt/c/All clg projects/click-task-factory/outputs/seed_tasks/duration-param-type -a oracle -k 1 -o /mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/oracle --no-delete -y",
+      "exit_code": 0,
+      "expected": 1.0,
+      "job_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/duration-param-type/oracle",
+      "passed": true,
+      "reward": 1.0
+    },
+    "passed": true
+  },
+  "history": [],
+  "judge": {},
+  "lint": {
+    "exit_code": 0,
+    "findings": []
+  },
+  "mutation": {
+    "by_operator": {
+      "boolop-swap": "2/2",
+      "compare-flip": "6/6",
+      "if-negate": "8/8",
+      "not-drop": "1/1",
+      "return-none": "5/5"
+    },
+    "killed": 22,
+    "score": 1.0,
+    "survivors": [],
+    "total": 22
+  },
+  "reason": "",
+  "slug": "duration-param-type",
+  "status": "accepted",
+  "task_dir": "/mnt/c/All clg projects/click-task-factory/outputs/seed_tasks/duration-param-type",
+  "timings": {
+    "harbor_sec": 132.68,
+    "mutation_sec": 24.79
+  },
+  "validation": {
+    "fail_to_pass": 27,
+    "non_discriminating": [],
+    "ok": true,
+    "pass_to_pass": 2434,
+    "problems": [],
+    "regressions": [],
+    "warnings": []
+  }
+}

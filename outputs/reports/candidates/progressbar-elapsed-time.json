@@ -1,0 +1,15 @@
+{
+  "harbor": {},
+  "history": [],
+  "judge": {},
+  "lint": {},
+  "mutation": {},
+  "reason": "authoring failed: <edit path='src/click/termui.py'> contains no SEARCH/REPLACE block",
+  "slug": "progressbar-elapsed-time",
+  "status": "rejected",
+  "task_dir": null,
+  "timings": {
+    "total_sec": 0.19
+  },
+  "validation": {}
+}

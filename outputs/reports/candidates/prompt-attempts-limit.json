@@ -1,0 +1,81 @@
+{
+  "harbor": {},
+  "history": [
+    {
+      "fail_to_pass": 10,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error']\npytest output:\n...F...F..F..                                                            [100%]\n=================================== FAILURES ===================================\n________________ test_max_attempts_exceeded_raises_usage_error _________________\ntests/test_feature_prompt_attempts_limit.py:51: in test_max_attempts_exceeded_raises_usage_error\n    assert isinstance(result.exception, click.UsageError)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(2), <class 'click.exceptions.UsageError'>)\nE    +    where SystemExit(2) = <Result SystemExit(2)>.exception\nE    +    and   <class 'click.exceptions.UsageError'> = click.UsageError\n___________________ test_max_attempts_type_conversion_error ____________________\ntests/test_feature_prompt_attempts_limit.py:84: in test_max_attempts_type_conversion_error\n    assert \"Error: Must be even\" in result.output\nE   AssertionError: assert 'Error: Must be even' in 'Enter even number: 3\\n'\nE    +  where 'Enter even number: 3\\n' = <Result ValueError('Must be even')>.output\n___________________ test_max_attempts_empty_input_no_default ___________________\ntests/test_feature_prompt_attempts_limit.py:125: in test_max_attempts_empty_input_no_default\n    assert \"Maximum number of prompt attempts exceeded.\" in result.output\nE   AssertionError: assert 'Maximum number of prompt attempts exceeded.' in 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: '\nE    +  where 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: ' = <Result SystemExit(1)>.output\n=========================== short test summary info ============================\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default\n3 failed, 10 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 0,
+      "validate_sec": 22.55,
+      "warnings": []
+    },
+    {
+      "repair_error": "<edit path='src/click/termui.py'> contains no SEARCH/REPLACE block",
+      "round": 1
+    },
+    {
+      "fail_to_pass": 10,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error']\npytest output:\n...F...F..F..                                                            [100%]\n=================================== FAILURES ===================================\n________________ test_max_attempts_exceeded_raises_usage_error _________________\ntests/test_feature_prompt_attempts_limit.py:51: in test_max_attempts_exceeded_raises_usage_error\n    assert isinstance(result.exception, click.UsageError)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(2), <class 'click.exceptions.UsageError'>)\nE    +    where SystemExit(2) = <Result SystemExit(2)>.exception\nE    +    and   <class 'click.exceptions.UsageError'> = click.UsageError\n___________________ test_max_attempts_type_conversion_error ____________________\ntests/test_feature_prompt_attempts_limit.py:84: in test_max_attempts_type_conversion_error\n    assert \"Error: Must be even\" in result.output\nE   AssertionError: assert 'Error: Must be even' in 'Enter even number: 3\\n'\nE    +  where 'Enter even number: 3\\n' = <Result ValueError('Must be even')>.output\n___________________ test_max_attempts_empty_input_no_default ___________________\ntests/test_feature_prompt_attempts_limit.py:125: in test_max_attempts_empty_input_no_default\n    assert \"Maximum number of prompt attempts exceeded.\" in result.output\nE   AssertionError: assert 'Maximum number of prompt attempts exceeded.' in 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: '\nE    +  where 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: ' = <Result SystemExit(1)>.output\n=========================== short test summary info ============================\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default\n3 failed, 10 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 1,
+      "validate_sec": 26.65,
+      "warnings": []
+    },
+    {
+      "repair_error": "<edit path='src/click/termui.py'> contains no SEARCH/REPLACE block",
+      "round": 2
+    },
+    {
+      "fail_to_pass": 10,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error']\npytest output:\n...F...F..F..                                                            [100%]\n=================================== FAILURES ===================================\n________________ test_max_attempts_exceeded_raises_usage_error _________________\ntests/test_feature_prompt_attempts_limit.py:51: in test_max_attempts_exceeded_raises_usage_error\n    assert isinstance(result.exception, click.UsageError)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(2), <class 'click.exceptions.UsageError'>)\nE    +    where SystemExit(2) = <Result SystemExit(2)>.exception\nE    +    and   <class 'click.exceptions.UsageError'> = click.UsageError\n___________________ test_max_attempts_type_conversion_error ____________________\ntests/test_feature_prompt_attempts_limit.py:84: in test_max_attempts_type_conversion_error\n    assert \"Error: Must be even\" in result.output\nE   AssertionError: assert 'Error: Must be even' in 'Enter even number: 3\\n'\nE    +  where 'Enter even number: 3\\n' = <Result ValueError('Must be even')>.output\n___________________ test_max_attempts_empty_input_no_default ___________________\ntests/test_feature_prompt_attempts_limit.py:125: in test_max_attempts_empty_input_no_default\n    assert \"Maximum number of prompt attempts exceeded.\" in result.output\nE   AssertionError: assert 'Maximum number of prompt attempts exceeded.' in 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: '\nE    +  where 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: ' = <Result SystemExit(1)>.output\n=========================== short test summary info ============================\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default\n3 failed, 10 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 2,
+      "validate_sec": 28.85,
+      "warnings": []
+    },
+    {
+      "repair_error": "<edit path='src/click/termui.py'> contains no SEARCH/REPLACE block",
+      "round": 3
+    },
+    {
+      "fail_to_pass": 10,
+      "non_discriminating": [],
+      "ok": false,
+      "pass_to_pass": 2434,
+      "problems": [
+        "3 feature test(s) do not pass with the reference solution: ['tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error', 'tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error']\npytest output:\n...F...F..F..                                                            [100%]\n=================================== FAILURES ===================================\n________________ test_max_attempts_exceeded_raises_usage_error _________________\ntests/test_feature_prompt_attempts_limit.py:51: in test_max_attempts_exceeded_raises_usage_error\n    assert isinstance(result.exception, click.UsageError)\nE   AssertionError: assert False\nE    +  where False = isinstance(SystemExit(2), <class 'click.exceptions.UsageError'>)\nE    +    where SystemExit(2) = <Result SystemExit(2)>.exception\nE    +    and   <class 'click.exceptions.UsageError'> = click.UsageError\n___________________ test_max_attempts_type_conversion_error ____________________\ntests/test_feature_prompt_attempts_limit.py:84: in test_max_attempts_type_conversion_error\n    assert \"Error: Must be even\" in result.output\nE   AssertionError: assert 'Error: Must be even' in 'Enter even number: 3\\n'\nE    +  where 'Enter even number: 3\\n' = <Result ValueError('Must be even')>.output\n___________________ test_max_attempts_empty_input_no_default ___________________\ntests/test_feature_prompt_attempts_limit.py:125: in test_max_attempts_empty_input_no_default\n    assert \"Maximum number of prompt attempts exceeded.\" in result.output\nE   AssertionError: assert 'Maximum number of prompt attempts exceeded.' in 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: '\nE    +  where 'Enter text: \\nEnter text: \\nAborted!\\nEnter text: ' = <Result SystemExit(1)>.output\n=========================== short test summary info ============================\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_exceeded_raises_usage_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_type_conversion_error\nFAILED tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default\n3 failed, 10 passed in <t>s\n"
+      ],
+      "regressions": [],
+      "round": 3,
+      "validate_sec": 29.4,
+      "warnings": []
+    }
+  ],
+  "judge": {},
+  "lint": {},
+  "mutation": {},
+  "reason": "still failing after 3 repair rounds: 3 feature test(s) do not pass with the reference solution: ['tests/test_feature_prompt_attempts_limit.py::test_max_attempts_empty_input_no_default', 'tests/test_feature_prompt_attempts_limit.py::test_",
+  "slug": "prompt-attempts-limit",
+  "status": "rejected",
+  "task_dir": null,
+  "timings": {
+    "authoring_sec": 0.1,
+    "total_sec": 107.69
+  },
+  "validation": {}
+}

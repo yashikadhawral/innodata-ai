@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/mnt/c/All clg projects/click-task-factory/outputs/tasks/confirm-default-abort"
+    },
+    "trial_name": "confirm-default-abort__eVH8e8C",
+    "trials_dir": "/mnt/c/All clg projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/oracle/2026-12-03__19-24-45",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "aca4cb57-4b31-4343-af9b-dc574be4238e"
+}

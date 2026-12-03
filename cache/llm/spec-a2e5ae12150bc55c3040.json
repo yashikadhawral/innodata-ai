@@ -1,0 +1,16 @@
+{
+  "effort": "high",
+  "model": "gemini-3.6-flash",
+  "prompt_sha256": "2188e847857a8c88560f2ecfd93a6198e5237c28b9253a03c3f45df5e500b9d2",
+  "provider": "openai",
+  "purpose": "spec",
+  "seconds": 6.2,
+  "system_sha256": "7608cac2d68635b21b492472c8ca4384a1303b6fa71f2983f5c5e82a1577cc10",
+  "text": "<instruction>\n# Add custom subcommand ordering support to `Group`\n\nAs CLIs grow, alphabetical subcommand ordering often buries the most important commands at the bottom. Developers need a way to present commands in logical, workflow-oriented groups or custom sequences. Add support for custom subcommand ordering to `click.Group`.\n\n## Requirements\n\n1. Update `Group.__init__` to accept an optional keyword argument `command_order: cabc.Sequence[str] | None = None`. Store it as an attribute `command_order`.\n2. If `command_order` is specified on a group, `Group.list_commands(ctx)` must return the subcommand names ordered first by their position in `command_order`, followed by any remaining unlisted commands in their default order (alphabetical sorting for `Group`, or combined source order for `CommandCollection`).\n3. If a command name specified in `command_order` does not exist in the group (i.e., it cannot be resolved via `get_command`), `Group.__init__` must raise a `ValueError`.\n4. Help formatting (`format_commands`) and introspection (`to_info_dict`) must automatically respect the custom ordering returned by `list_commands`.\n5. This must work seamlessly with nested groups and `CommandCollection` (where `command_order` on the collection orders commands across its sources).\n\n## Example\n\n```python\nimport click\n\n@click.group(command_order=['init', 'run', 'test', 'deploy'])\ndef cli():\n    pass\n\n@cli.command()\ndef deploy():\n    pass\n\n@cli.command()\ndef init():\n    pass\n\n@cli.command()\ndef run():\n    pass\n\n@cli.command()\ndef test():\n    pass\n```\n\n```\n$ cli --help\nUsage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  init\n  run\n  test\n  deploy\n```\n\nDo not change the behaviour of any existing subcommand listing or ordering when `command_order` is not specified.\n</instruction>",
+  "usage": {
+    "input_tokens": 40036,
+    "output_tokens": 456,
+    "served_by": "gemini-3.5-flash-lite",
+    "stop_reason": "stop"
+  }
+}

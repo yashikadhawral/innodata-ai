@@ -1,0 +1,25 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:48 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 50s
+Results written to /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/oracle/202
+6-12-03__19-24-45/result.json
+Inspect results by running `harbor view /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/oracle`
+Share results by running `harbor upload /mnt/c/All clg 
+projects/click-task-factory/outputs/harbor_jobs/confirm-default-abort/oracle/202
+6-12-03__19-24-45`
+
