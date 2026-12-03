@@ -22,6 +22,20 @@ click 8.5.1 ──► analyse ──► propose (9 feature categories, novelty-c
      package ─► harbor lint ─► mutation testing ─► harbor nop/oracle ─► report
 ```
 
+## Results (this repository's `outputs/`)
+
+| Task (new click feature) | Category | F2P | P2P | nop / oracle | Mutants caught | Repairs |
+|---|---|---|---|---|---|---|
+| `min_values` / `max_values` on parameters | option behaviour | 18 | 2434 | 0.0 / 1.0 | 24/24 | 1 |
+| `Result.json()` for `CliRunner` results | testing utilities | 20 | 2434 | 0.0 / 1.0 | 10/10 | 0 |
+| `confirm(default_is_abort=...)` | terminal UI | 21 | 2434 | 0.0 / 1.0 | 2/2 | 2 |
+| Mutually exclusive options | constraints | 7 | 2434 | 0.0 / 1.0 | 20/24 | 3 |
+| `click.Regex` parameter type | parameter types | 10 | 2434 | 0.0 / 1.0 | 12/13 | 4 |
+
+5 tasks from 5 categories (highest pairwise spec similarity 0.14), 76 hidden
+tests, 68/73 mutants caught, 0 `harbor lint` findings, 3 rejected candidates kept
+with their reasons. Full evidence: [`outputs/reports/run_summary.md`](outputs/reports/run_summary.md).
+
 ## Starting point
 
 | | |
@@ -41,7 +55,7 @@ pip install -r requirements.txt
 
 python -m factory setup                    # clone click, build pinned image, verify baseline
 python -m factory seed                     # hand-written reference task, full validation path
-export ANTHROPIC_API_KEY=...               # or: --provider openai with OPENAI_API_KEY
+export OPENAI_API_KEY=...                  # free Google AI Studio key (Gemini, OpenAI-compatible API)
 python -m factory run --n 5 --seed 7       # generate 5 validated tasks -> outputs/
 python -m factory validate outputs/tasks/* # re-run the official Harbor matrix
 ```
@@ -54,12 +68,19 @@ reads that cache, and regenerates the same tasks and re-validates them in Docker
 python -m factory run --n 5 --seed 7 --replay
 ```
 
+**Free-tier friendly.** The default model is `gemini-3.6-flash` on Google AI
+Studio's free tier, which allows only ~20 requests per model per day. When a
+model's daily quota runs out (or it is overloaded) the client moves along a
+fallback chain of other free Gemini models, records which model actually answered
+each call, and, if every model is exhausted, stops cleanly with its reports
+written. Re-running the same command later continues from the cache.
+
 Run everything in a container instead (docker-outside-of-docker):
 
 ```bash
 docker build -t click-task-factory .
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-  -v "$PWD":"$PWD" -w "$PWD" -e ANTHROPIC_API_KEY \
+  -v "$PWD":"$PWD" -w "$PWD" -e OPENAI_API_KEY \
   click-task-factory run --n 5 --seed 7 --replay
 ```
 
@@ -91,8 +112,10 @@ cache/llm/                      recorded LLM responses (replay)
 | FAIL_TO_PASS | feature tests that **fail** at base and **pass** with the solution (Docker probe) |
 | PASS_TO_PASS | every existing test that passes at base **still passes** with the solution |
 | ≥ 5 discriminating tests | tests that already pass without the feature are excluded and reported |
+| Definite spec | deterministic check for hedged requirements ("alternatively", "(or a subclass)") → repair |
+| Backward compatibility | AST check that existing positional parameters keep their order → repair |
 | Spec/test alignment | independent LLM review; a hidden requirement triggers a repair |
-| Test strength | AST mutation testing on the lines the solution changed |
+| Test strength | AST mutation testing on the lines the solution changed; < 60 % caught → rejected |
 | Package validity | `harbor lint` (0 findings) + Harbor `TaskConfig` schema |
 | Official matrix | `harbor run -a nop` → **0.0**, `harbor run -a oracle` → **1.0** |
 | Grading integrity | separate verifier container; only the agent's source diff crosses over; tests restored from git |
@@ -109,7 +132,7 @@ factory/            pipeline (Python 3.12)
   mutate.py         AST mutation testing
   harbor_check.py   harbor lint + nop/oracle runs
   package.py        Harbor task writer (task.toml, Dockerfile, tests, solution)
-  llm.py            Anthropic / OpenAI-compatible client with record/replay cache
+  llm.py            OpenAI-compatible (Gemini) / Anthropic client, model fallback, record/replay cache
   templates/        files copied into every task
 seeds/              hand-written reference task (style example + smoke test)
 tests/              unit tests + offline end-to-end test (scripted LLM)
@@ -119,7 +142,7 @@ TECHNICAL.md        design decisions, assumptions, models, variation strategy
 ## Tests of the factory itself
 
 ```bash
-python -m pytest -q tests/test_factory_units.py                 # 11 fast unit tests
+python -m pytest -q tests/test_factory_units.py                 # 12 fast unit tests
 CTF_INTEGRATION=1 python -m pytest -q tests/test_pipeline_offline.py
 ```
 
@@ -134,9 +157,10 @@ the error, the repair loop fixes it, the task is accepted, and a second
 |---|---|---|
 | `--n` | 5 | tasks to accept |
 | `--seed` | 7 | category order and mutant sampling |
-| `--provider` / `CTF_PROVIDER` | `anthropic` | or `openai` (any OpenAI-compatible endpoint) |
-| `--model` / `CTF_MODEL` | `claude-opus-5-5` | generation model |
-| `--effort` / `CTF_EFFORT` | `high` | reasoning effort |
+| `--provider` / `CTF_PROVIDER` | `openai` | any OpenAI-compatible endpoint (`OPENAI_BASE_URL`, Gemini by default), or `anthropic` |
+| `--model` / `CTF_MODEL` | `gemini-3.6-flash` | primary generation model |
+| `--fallback-models` / `CTF_FALLBACK_MODELS` | `gemini-3-flash-preview,gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite` | used in order when the primary is out of quota or overloaded |
+| `--effort` / `CTF_EFFORT` | `high` | reasoning effort (anthropic provider) |
 | `CTF_WORK_DIR` | `./.work` | repo mirror, worktrees, staging |
 | `HARBOR_BIN` | `harbor` | Harbor CLI |
 | `--skip-harbor/--skip-mutation/--skip-judge` | off | faster iterations |

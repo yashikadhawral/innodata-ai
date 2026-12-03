@@ -49,6 +49,14 @@ CLICK = RepoSpec(
 
 REPOS: dict[str, RepoSpec] = {"click": CLICK}
 
+# Google Gemini through its OpenAI-compatible endpoint (free tier in Google AI Studio).
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+DEFAULT_MODEL = "gemini-3.6-flash"
+DEFAULT_FALLBACKS = (
+    "gemini-3-flash-preview,gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash-lite,"
+    "gemini-3.1-flash-lite"
+)
+
 
 @dataclass
 class Settings:
@@ -58,15 +66,25 @@ class Settings:
     work_dir: Path = field(
         default_factory=lambda: Path(os.environ.get("CTF_WORK_DIR", str(ROOT / ".work")))
     )
-    provider: str = field(default_factory=lambda: os.environ.get("CTF_PROVIDER", "anthropic"))
-    model: str = field(default_factory=lambda: os.environ.get("CTF_MODEL", "claude-opus-5-5"))
+    # Defaults = the configuration that produced the committed tasks and cache/llm,
+    # so `python -m factory run --replay` reproduces them with no flags and no key.
+    provider: str = field(default_factory=lambda: os.environ.get("CTF_PROVIDER", "openai"))
+    model: str = field(default_factory=lambda: os.environ.get("CTF_MODEL", DEFAULT_MODEL))
     effort: str = field(default_factory=lambda: os.environ.get("CTF_EFFORT", "high"))
+    # Tried in order when the primary model is out of quota (openai provider only).
+    fallback_models: tuple[str, ...] = field(default_factory=lambda: tuple(
+        m.strip()
+        for m in os.environ.get("CTF_FALLBACK_MODELS", DEFAULT_FALLBACKS).split(",")
+        if m.strip()
+    ))
     replay: bool = False
     seed: int = 7
     n_tasks: int = 5
     candidates_per_category: int = 3
     max_repair_rounds: int = 3
     max_mutants: int = 24
+    # Hidden tests must catch at least this share of mutants of the changed lines.
+    min_mutation_score: float = 0.6
     harbor_bin: str = field(default_factory=lambda: os.environ.get("HARBOR_BIN", "harbor"))
     run_harbor: bool = True
     run_mutation: bool = True

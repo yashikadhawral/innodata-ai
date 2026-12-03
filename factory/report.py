@@ -122,7 +122,9 @@ def _markdown(s: dict) -> str:
         f"({s['candidates']} candidates, acceptance rate {s['acceptance_rate']})  ",
         f"- Wall time {s['wall_seconds']}s; LLM calls {s['llm_usage']['calls']} "
         f"({s['llm_usage']['cached_calls']} from cache), tokens in/out "
-        f"{s['llm_usage']['input_tokens']}/{s['llm_usage']['output_tokens']}",
+        f"{s['llm_usage']['input_tokens']}/{s['llm_usage']['output_tokens']}  ",
+        "- Models that answered (calls): " + (", ".join(
+            f"`{m}` ({n})" for m, n in sorted(s["llm_usage"].get("served_by", {}).items())) or "n/a"),
         "",
         "## Validation matrix",
         "",

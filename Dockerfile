@@ -4,7 +4,7 @@
 #   docker run --rm -it \
 #     -v /var/run/docker.sock:/var/run/docker.sock \
 #     -v "$PWD":"$PWD" -w "$PWD" \
-#     -e ANTHROPIC_API_KEY \
+#     -e OPENAI_API_KEY \
 #     click-task-factory run --n 5 --seed 7
 #
 # The project is mounted at the *same absolute path* as on the host so that

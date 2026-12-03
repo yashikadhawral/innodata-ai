@@ -14,7 +14,7 @@ from .edits import EditError, apply_edits, parse_edits
 from .llm import LLM
 from .package import TaskBundle
 from .repo import RepoMirror
-from .util import extract_block, extract_json, log, slugify, strip_fence
+from .util import extract_block, extract_code, extract_json, log, slugify, strip_fence
 
 SEED_EXAMPLE = ROOT / "seeds" / "click-duration-type" / "instruction.md"
 
@@ -104,7 +104,7 @@ class Generator:
             instruction=c.instruction, conventions=self.ctx.test_conventions
         )
         raw = self.llm.complete(self.system, prompt, purpose="tests")
-        code = extract_block(raw, "test_file")
+        code = extract_code(raw, "test_file")
         if not code:
             raise ValueError("test author returned no <test_file> block")
         c.test_code = code
@@ -185,7 +185,7 @@ class Generator:
         if edits and parse_edits(edits):
             self._apply(c, edits)
             changed.append("solution")
-        tests = extract_block(raw, "test_file")
+        tests = extract_code(raw, "test_file") if "<test_file>" in raw else None
         if tests:
             c.test_code = tests
             changed.append("tests")

@@ -8,6 +8,7 @@ Shared by the hand-written seed and by LLM-generated candidates:
 
 from __future__ import annotations
 
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -71,6 +72,12 @@ def certify(
         record.timings["mutation_sec"] = t.seconds
         log.info("[%s] mutation score %s (%s/%s)", bundle.slug, record.mutation.get("score"),
                  record.mutation.get("killed"), record.mutation.get("total"))
+        score = record.mutation.get("score")
+        if score is not None and score < settings.min_mutation_score:
+            return _reject(record, dest, settings, bundle.slug,
+                           f"tests too weak: mutation score {score} < {settings.min_mutation_score} "
+                           f"({record.mutation.get('killed')}/{record.mutation.get('total')} "
+                           "mutants of the changed lines caught)")
 
     if settings.run_harbor:
         with Timer() as t:
@@ -80,9 +87,17 @@ def certify(
                  record.harbor.get("nop", {}).get("reward"),
                  record.harbor.get("oracle", {}).get("reward"))
         if not record.harbor.get("passed"):
-            record.status = "rejected"
-            record.reason = "harbor nop/oracle validation failed"
-            return record
+            return _reject(record, dest, settings, bundle.slug,
+                           "harbor nop/oracle validation failed")
 
     record.status = "accepted"
+    return record
+
+
+def _reject(record: TaskRecord, dest: Path, settings: Settings, slug: str,
+            reason: str) -> TaskRecord:
+    """A rejected task must not stay among the published tasks."""
+    record.status, record.reason, record.task_dir = "rejected", reason, None
+    shutil.rmtree(dest, ignore_errors=True)
+    (settings.out_dir / "metadata" / f"{slug}.json").unlink(missing_ok=True)
     return record

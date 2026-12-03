@@ -13,7 +13,7 @@ setup:              ## clone click 8.5.1, build pinned image, verify baseline te
 seed:               ## validate the hand-written reference task end-to-end
 	$(PY) -m factory seed
 
-run:                ## generate N validated tasks (needs ANTHROPIC_API_KEY)
+run:                ## generate N validated tasks (needs OPENAI_API_KEY: free Gemini key)
 	$(PY) -m factory run --n $(N) --seed $(SEED)
 
 replay:             ## regenerate the same tasks from the committed LLM cache (no key)

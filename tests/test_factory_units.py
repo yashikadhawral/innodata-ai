@@ -11,7 +11,7 @@ from factory.config import CLICK, ROOT
 from factory.edits import EditError, apply_edits, parse_edits
 from factory.mutate import changed_lines, generate_mutants
 from factory.package import TaskBundle, task_toml, write_task
-from factory.util import extract_block, extract_json
+from factory.util import extract_block, extract_code, extract_json
 from factory.validate import Discovery, evaluate
 
 SEED = ROOT / "seeds" / "click-duration-type"
@@ -134,3 +134,43 @@ def test_evaluate_collection_error():
 def test_extractors():
     assert extract_block("x <test_file>\n```python\nprint(1)\n```\n</test_file>", "test_file") == "print(1)"
     assert extract_json('text ```json\n[{"a": 1}]\n``` more') == [{"a": 1}]
+
+
+def test_spec_hedges_flags_alternatives_but_not_plain_text():
+    from factory.lint import spec_hedges
+
+    hedged = "Raise `BadParameter` or `UsageError` (or a subclass/instance). Alternatively, add a group."
+    assert len(spec_hedges(hedged)) == 2
+    plain = (
+        "Store the limits (or `None`) as attributes. Name the options by flag "
+        "(or parameter names if flags are omitted).\n```python\n# alternatively\n```"
+    )
+    assert spec_hedges(plain) == []
+    # A conditional aside that also hedges is still flagged.
+    assert spec_hedges("Stored as `pattern` (or `regex`, or both if appropriate).")
+    assert spec_hedges((SEED / "instruction.md").read_text()) == []
+
+
+def test_api_compat_detects_reordered_positional_params():
+    from factory.lint import api_compat_problems
+
+    old = "class P:\n    def __init__(self, a, b=1, c=2): pass\n"
+    inserted = "class P:\n    def __init__(self, a, new=None, b=1, c=2): pass\n"
+    appended = "class P:\n    def __init__(self, a, b=1, c=2, new=None): pass\n"
+    kw_only = "class P:\n    def __init__(self, a, b=1, c=2, *, new=None): pass\n"
+    assert api_compat_problems({"m.py": old}, {"m.py": inserted})
+    assert not api_compat_problems({"m.py": old}, {"m.py": appended})
+    assert not api_compat_problems({"m.py": old}, {"m.py": kw_only})
+    assert not api_compat_problems({"m.py": None}, {"m.py": inserted})  # new file
+
+
+def test_extract_code_tolerates_real_model_formats():
+    # Shapes observed from Gemini in the first real run.
+    path_then_fence = "<test_file>tests/test_x.py\n```python\nimport click\n```\n</test_file>"
+    path_only_tag = "<test_file>tests/test_x.py</test_file>\n```python\nimport click\n```"
+    bare_path_line = "<test_file>\ntests/test_x.py\nimport click\n</test_file>"
+    no_tag = "Here:\n```python\nimport click\n```"
+    plain = "<test_file>\nimport click\n</test_file>"
+    for raw in (path_then_fence, path_only_tag, bare_path_line, no_tag, plain):
+        assert extract_code(raw, "test_file") == "import click", raw
+    assert extract_code("no code here", "test_file") is None

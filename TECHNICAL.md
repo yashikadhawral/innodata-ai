@@ -21,6 +21,7 @@ execution, not to trust the generator.
 | Test | **specification only** + click test conventions | hidden pytest module | independent of the solution |
 | Implement | specification + full source | search/replace edits → `git diff` | one self-correction if an edit does not apply |
 | Validate | task package | F2P / P2P lists or problems | two Docker probes (base, solution) |
+| Quality gates | spec + changed source | hedged-spec and API-compat problems | deterministic, `lint.py` |
 | Review | spec + tests + diff | 5 scores + hidden requirements | gate: clarity ≥ 4, alignment ≥ 4 |
 | Repair | spec, tests, diff, current files, problems | targeted changes to solution/tests/spec | ≤ 3 rounds |
 | Certify | package | lint, mutation score, Harbor nop/oracle | reject unless nop 0.0 and oracle 1.0 |
@@ -58,8 +59,24 @@ at the base commit. The task's `solution.patch` is then produced by
   `not` drop, `if` negation, constant bump, `return None`, `raise` removal,
   arithmetic swap) are generated **only on lines the solution changed**, run
   against the feature tests inside the task container, and reported as
-  killed/total with the surviving mutants listed.
+  killed/total with the surviving mutants listed. A task whose tests catch fewer
+  than **60 %** of these mutants is rejected as under-tested (`min_mutation_score`).
 * **`harbor lint`**: 0 findings on every task.
+* **Deterministic quality gates** (`lint.py`), added after reviewing the first real
+  run by hand. Two accepted tasks there were executable but not good enough: one spec
+  offered alternatives ("alternatively, or in addition…", "`BadParameter` or
+  `UsageError` (or a subclass)"), so an agent would have had to guess what the hidden
+  tests expect; one solution inserted a new keyword in the middle of
+  `Parameter.__init__`, which silently breaks positional callers. Now every
+  candidate that passes execution is also checked for
+  1. **hedged requirements**: a phrase list plus `(or …)` asides, outside code blocks;
+  2. **backward compatibility**: for every function the solution touches, the old
+     positional parameters must be a prefix of the new ones (checked with `ast`).
+
+  Either problem goes into the repair loop like a failing test. The LLM judge only
+  runs once these pass. Because these problems only become visible after execution
+  passes, a candidate whose *only* remaining problems are of this kind at the last
+  round gets one extra repair round.
 
 ## 4. Grading integrity
 
@@ -111,6 +128,7 @@ keeps producing new tasks rather than the same five.
 | Test deps | `pytest==9.0.2`, click installed from the checkout |
 | Factory deps | `requirements.txt` pinned |
 | LLM | content-addressed record/replay cache; `--replay` needs no key and is bit-for-bit |
+| Free-tier quotas | model fallback chain; the cache key uses the configured primary model, and the model that actually answered is stored per call |
 | Logs inside prompts | durations, addresses and temp paths normalised, so replay keys are stable |
 | Sampling | seeded category order and mutant sampling |
 | Docker-in-Docker | probes use `docker create/cp`, not bind mounts |
@@ -133,10 +151,16 @@ intervention would be recorded in `reports/`.
 
 ## 8. Models and tools (declared as required)
 
-* Generation, repair and review: **Claude Opus 5.5** (`claude-opus-5-5`) through the
-  official Anthropic Python SDK 2.16.0, with streaming, adaptive thinking at
-  `effort="high"`, and server-side refusal fallbacks. Configurable: any
-  OpenAI-compatible model via `--provider openai --model ...`.
+* Generation, repair and review: **Google Gemini** on the Google AI Studio free tier,
+  through its OpenAI-compatible endpoint with the `openai` Python SDK 3.62.2.
+  Primary model `gemini-3.6-flash`; fallback chain `gemini-3-flash-preview`,
+  `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.5-flash-lite`,
+  `gemini-3.1-flash-lite`. The models that actually answered the calls behind the
+  shipped tasks are listed in `outputs/reports/run_summary.md` ("Models that
+  answered"): `gemini-3.6-flash`, `gemini-3-flash-preview`, `gemini-3.8-flash` and
+  `gemini-3.5-flash-lite`.
+* Optional provider, not used for the shipped tasks: the Anthropic Python SDK
+  (`--provider anthropic`).
 * Harbor 0.25.0 (task format, lint, nop/oracle runs), Docker, git, pytest 9.0.2.
 
 ## 9. Assumptions and limitations

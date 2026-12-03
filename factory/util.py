@@ -87,6 +87,36 @@ def strip_fence(text: str) -> str:
     return fenced.group(1) if fenced else text
 
 
+_FENCE = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)\n?```", re.S)
+_PATH_LINE = re.compile(r"[\w./-]+\.py:?")
+
+
+def extract_code(text: str, tag: str) -> str | None:
+    """Extract a Python module that the model was asked to wrap in <tag>.
+
+    Models do not always follow the format exactly. Seen in practice:
+      * a file-path line and a ```python fence inside the tag;
+      * a tag holding only the file path, with the fenced code after it;
+      * no tag at all, just a fenced block.
+    """
+    match = re.search(rf"<{tag}>(.*?)</{tag}>", text, re.S)
+    if match:
+        body = match.group(1).strip("\n")
+        fence = _FENCE.search(body)
+        if fence:
+            return fence.group(1)
+        lines = body.strip().splitlines()
+        if lines and _PATH_LINE.fullmatch(lines[0].strip()):
+            rest = "\n".join(lines[1:]).strip("\n")
+            if rest:
+                return rest
+            after = _FENCE.search(text, match.end())
+            return after.group(1) if after else None
+        return body
+    fence = _FENCE.search(text)
+    return fence.group(1) if fence else None
+
+
 def extract_json(text: str) -> Any:
     """Parse the first ```json fenced block (or the whole text) as JSON."""
     match = re.search(r"```json\s*(.*?)```", text, re.S)

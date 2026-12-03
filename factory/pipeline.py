@@ -21,7 +21,8 @@ from .docker_env import TaskImage
 from .edits import EditError
 from .finalize import TaskRecord, certify, stage_and_validate
 from .generate import Candidate, Generator
-from .llm import LLM, CacheMiss, LLMRefusal
+from .lint import quality_problems
+from .llm import LLM, CacheMiss, LLMRefusal, QuotaExhausted
 from .repo import RepoMirror
 from .report import write_reports
 from .util import Timer, log
@@ -47,6 +48,21 @@ def _judge_problems(verdict: dict) -> list[str]:
     return problems
 
 
+def _clean_previous_run(settings: Settings) -> None:
+    """Outputs describe exactly one run: drop tasks, metadata, Harbor jobs and
+    candidate reports left by an earlier run (the hand-written seed task is kept)."""
+    out = settings.out_dir
+    seeds = {p.name for p in (out / "seed_tasks").glob("*") if p.is_dir()}
+    shutil.rmtree(settings.tasks_dir, ignore_errors=True)
+    shutil.rmtree(settings.reports_dir / "candidates", ignore_errors=True)
+    for p in (out / "metadata").glob("*.json"):
+        if p.stem not in seeds:
+            p.unlink()
+    for p in (out / "harbor_jobs").glob("*"):
+        if p.name not in seeds:
+            shutil.rmtree(p, ignore_errors=True)
+
+
 def process_candidate(
     settings: Settings, gen: Generator, image: TaskImage, mirror: RepoMirror,
     candidate: Candidate,
@@ -62,14 +78,27 @@ def process_candidate(
                 gen.write_solution(c)
             record.timings["authoring_sec"] = t.seconds
 
-            for round_no in range(settings.max_repair_rounds + 1):
+            # Quality problems (hedged spec, API break) only show up once execution
+            # passes, so a candidate whose *only* remaining problems are of that kind
+            # at the last round gets one extra round to fix them.
+            last_round = settings.max_repair_rounds
+            round_no = -1
+            while round_no < last_round:
+                round_no += 1
                 bundle, sources = gen.bundle(c)
                 with Timer() as t:
                     result = stage_and_validate(bundle, settings, image, staging)
                 step = {"round": round_no, "validate_sec": t.seconds, **result.summary()}
                 problems = list(result.problems)
 
-                if result.ok and settings.run_judge:
+                if result.ok:
+                    originals = {p: mirror.show(p) for p in sources}
+                    quality = quality_problems(c.instruction, originals, sources)
+                    if quality:
+                        step["quality"] = quality
+                        problems += quality
+
+                if result.ok and not problems and settings.run_judge:
                     verdict = gen.judge(c, bundle.solution_patch)
                     record.judge = verdict
                     step["judge"] = verdict
@@ -84,7 +113,13 @@ def process_candidate(
                     record.timings["repair_rounds"] = round_no
                     certify(bundle, settings, image, sources, record)
                     break
-                if round_no == settings.max_repair_rounds:
+                quality_only = result.ok and problems == step.get("quality")
+                if (round_no == last_round and quality_only
+                        and last_round == settings.max_repair_rounds):
+                    last_round += 1
+                    log.info("[%s] only spec/API quality problems left: one extra round",
+                             c.slug)
+                if round_no == last_round:
                     record.status = "rejected"
                     record.reason = f"still failing after {round_no} repair rounds: " + \
                         " | ".join(p[:200] for p in problems)
@@ -116,13 +151,13 @@ def run_factory(settings: Settings) -> dict:
     llm = LLM(settings)
     gen = Generator(settings, llm, mirror, ctx)
 
-    if settings.tasks_dir.exists():
-        shutil.rmtree(settings.tasks_dir)
+    _clean_previous_run(settings)
     settings.tasks_dir.mkdir(parents=True)
 
     records: list[TaskRecord] = []
     accepted_summaries: list[str] = []
     used_slugs: set[str] = set()
+    stopped: str | None = None
 
     with Timer() as wall:
         for category in category_order(settings.seed):
@@ -139,7 +174,12 @@ def run_factory(settings: Settings) -> dict:
                     proposal=proposal, category=category, slug=slug,
                     tree=mirror.worktree(slug),
                 )
-                record = process_candidate(settings, gen, image, mirror, candidate)
+                try:
+                    record = process_candidate(settings, gen, image, mirror, candidate)
+                except QuotaExhausted as exc:
+                    log.error("stopping early: %s", exc)
+                    stopped = str(exc)
+                    break
                 record.history = record.history or candidate.history
                 records.append(record)
                 if record.status == "accepted":
@@ -147,7 +187,11 @@ def run_factory(settings: Settings) -> dict:
                         f"[{category.key}] {proposal.get('title')}: {proposal.get('summary')}"
                     )
                     break
+            if stopped:
+                break
 
+    if stopped:
+        log.error("run incomplete (%s); re-run later: finished steps replay from the cache", stopped)
     summary = write_reports(settings, [asdict(r) for r in records], llm.usage, wall.seconds)
     log.info("accepted %d/%d candidates -> %s", summary["accepted"], len(records),
              settings.tasks_dir)

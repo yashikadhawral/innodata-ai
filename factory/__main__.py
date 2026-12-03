@@ -18,6 +18,8 @@ def _settings(args: argparse.Namespace) -> Settings:
         value = getattr(args, name, None)
         if value is not None:
             setattr(settings, name, value)
+    if getattr(args, "fallback_models", None):
+        settings.fallback_models = tuple(m.strip() for m in args.fallback_models.split(",") if m.strip())
     if getattr(args, "out", None):
         settings.out_dir = Path(args.out).resolve()
     settings.replay = getattr(args, "replay", False)
@@ -109,6 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--provider", choices=["anthropic", "openai"])
     p.add_argument("--model")
     p.add_argument("--effort")
+    p.add_argument("--fallback-models", help="comma-separated models to use when the primary is out of quota")
     p.add_argument("--out", help="output directory (default: ./outputs)")
     p.add_argument("--replay", action="store_true",
                    help="use only cached LLM responses (no API key needed, fully reproducible)")
